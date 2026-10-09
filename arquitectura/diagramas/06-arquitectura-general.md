@@ -4,11 +4,12 @@
 
 La arquitectura general representa la relación entre los usuarios, la
 aplicación web, el backend organizado como Monolito Modular, la
-persistencia y los servicios externos.
+organización interna mediante Clean Architecture, la persistencia y los
+servicios externos.
 
-La solución utiliza Clean Architecture como enfoque interno y mantiene
-separadas las responsabilidades de los principales módulos del
-Marketplace.
+La solución utiliza un Monolito Modular como estilo arquitectónico
+principal y Clean Architecture como enfoque para organizar internamente
+sus módulos.
 
 ## 2. Diagrama
 
@@ -28,34 +29,30 @@ flowchart TB
 
     subgraph BACKEND["BACKEND — MONOLITO MODULAR"]
 
-        subgraph MODULOS["MÓDULOS"]
+        subgraph MODULOS["MÓDULOS DEL MARKETPLACE"]
 
             Usuarios["Usuarios y<br/>Autenticación"]
-
             Negocios["Negocios"]
-
             Catalogo["Productos y<br/>Catálogo"]
-
             Inventario["Inventario"]
-
             Carrito["Carrito"]
-
             Pedidos["Pedidos<br/>Multivendedor"]
-
             Pagos["Pagos"]
-
+            Recojo["Recojo"]
             Delivery["Delivery"]
-
+            Notificaciones["Notificaciones"]
             Administracion["Administración"]
-
             Auditoria["Auditoría"]
 
         end
 
-        subgraph CLEAN["ORGANIZACIÓN INTERNA"]
-            Dominio["Dominio"]
+        subgraph CLEAN["CLEAN ARCHITECTURE"]
+
+            PresentacionInterna["Presentación"]
             Aplicacion["Aplicación"]
+            Dominio["Dominio"]
             Infraestructura["Infraestructura"]
+
         end
     end
 
@@ -63,38 +60,26 @@ flowchart TB
     Cache[("Caché selectiva")]
 
     PagoExt["Proveedor externo<br/>de pagos"]
-    Notif["Servicio de<br/>notificaciones"]
+    NotifExt["Servicio externo<br/>de notificaciones"]
 
     Cliente --> Web
     Negocio --> Web
     Repartidor --> Web
     Admin --> Web
 
-    Web --> Usuarios
-    Web --> Negocios
-    Web --> Catalogo
-    Web --> Inventario
-    Web --> Carrito
-    Web --> Pedidos
-    Web --> Pagos
-    Web --> Delivery
-    Web --> Administracion
+    Web --> PresentacionInterna
 
-    Usuarios --> Dominio
-    Negocios --> Dominio
-    Catalogo --> Dominio
-    Inventario --> Dominio
-    Carrito --> Dominio
-    Pedidos --> Dominio
-    Pagos --> Dominio
-    Delivery --> Dominio
+    PresentacionInterna --> Aplicacion
+    Aplicacion --> Dominio
 
-    Dominio --> Aplicacion
-    Aplicacion --> Infraestructura
+    Infraestructura -.->|Implementa interfaces| Aplicacion
+    Infraestructura -.->|Implementa interfaces| Dominio
 
     Infraestructura --> DB
 
     Catalogo --> Cache
 
     Pagos --> PagoExt
-    Delivery --> Notif
+    Notificaciones --> NotifExt
+
+    Delivery --> Notificaciones

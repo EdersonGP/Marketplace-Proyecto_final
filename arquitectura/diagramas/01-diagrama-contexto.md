@@ -38,6 +38,6 @@ flowchart LR
 
     Admin -->|"Administra y supervisa<br/>la plataforma"| Sistema
 
-    Sistema -->|"Solicita / valida<br/>operaciones de pago"| Pago
+    Sistema -->|"Gestiona operaciones<br/>de pago"| Pago
 
     Sistema -->|"Envía notificaciones"| Notif

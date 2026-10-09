@@ -12,8 +12,6 @@ a los diferentes negocios.
 El módulo seguirá los principios de Clean Architecture para separar las
 reglas de negocio de los mecanismos externos.
 
----
-
 ## 2. Diagrama
 
 ```mermaid
@@ -36,8 +34,8 @@ flowchart LR
 
     subgraph INFRA["INFRAESTRUCTURA"]
         Repo["Repositorio de pedidos"]
-        Inventario["Servicio de inventario"]
-        Pago["Servicio de pagos"]
+        InventarioPort["Puerto de inventario"]
+        PagoPort["Puerto de pagos"]
         DB[("Base de datos")]
     end
 
@@ -53,7 +51,7 @@ flowchart LR
     Subpedido --> Regla
 
     UC1 --> Repo
-    UC1 --> Inventario
-    UC1 --> Pago
+    UC1 --> InventarioPort
+    UC1 --> PagoPort
 
     Repo --> DB
