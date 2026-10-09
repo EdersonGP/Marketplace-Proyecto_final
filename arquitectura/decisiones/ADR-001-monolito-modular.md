@@ -124,3 +124,42 @@ distribuida.
                               │
                               ▼
                          Persistencia
+```
+
+---
+
+## Relación con Clean Architecture
+
+El Monolito Modular define la organización general de la aplicación en
+módulos funcionales.
+
+Dentro de cada módulo se aplicará el enfoque de Clean Architecture para
+separar las responsabilidades de presentación, aplicación, dominio e
+infraestructura.
+
+De esta manera, el Monolito Modular establece la estructura horizontal
+por funcionalidades, mientras que Clean Architecture establece la
+organización interna y la dirección de dependencias.
+
+Conceptualmente:
+
+```text
+                 MONOLITO MODULAR
+                        │
+        ┌───────────────┼────────────────┐
+        │               │                │
+     Usuarios        Pedidos         Inventario
+        │               │                │
+        ▼               ▼                ▼
+   Clean Arch.     Clean Arch.      Clean Arch.
+        │               │                │
+   ┌────┴─────┐    ┌────┴─────┐     ┌────┴─────┐
+   │Present.  │    │Present.  │     │Present.  │
+   │Aplicación│    │Aplicación│     │Aplicación│
+   │Dominio   │    │Dominio   │     │Dominio   │
+   │Infraest. │    │Infraest. │     │Infraest. │
+   └──────────┘    └──────────┘     └──────────┘
+```
+
+La organización interna de cada módulo y la dirección de dependencias
+entre sus capas se detallan en ADR-002.
