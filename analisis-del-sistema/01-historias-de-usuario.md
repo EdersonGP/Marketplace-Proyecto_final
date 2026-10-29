@@ -46,6 +46,10 @@ se marcan como **Pendiente de definición** y se resumen en la sección 5.
 
 - CA-01: Un usuario nuevo puede registrarse en el sistema (RF-01).
 - CA-02: Una vez registrado, el usuario puede iniciar sesión (RF-01, RF-02).
+- CA-03: El usuario que se registra por cuenta propia recibe el rol
+  Cliente y no puede elegir otro rol en el registro (RF-01, RF-04).
+- CA-04: El sistema rechaza el registro con un correo electrónico ya
+  existente o con datos inválidos (RF-01).
 
 ### HU-02 — Iniciar y cerrar sesión
 
@@ -61,6 +65,10 @@ se marcan como **Pendiente de definición** y se resumen en la sección 5.
 - CA-02: El usuario con sesión iniciada puede cerrarla (RF-02).
 - CA-03: Las funcionalidades protegidas no están disponibles para un
   usuario que no ha iniciado sesión (RF-05).
+- CA-04: La sesión vence tras un periodo de inactividad y el usuario
+  debe iniciar sesión nuevamente (RF-02).
+- CA-05: Tras varios intentos fallidos consecutivos de inicio de sesión,
+  el acceso se bloquea temporalmente de forma automática (RF-02).
 
 ### HU-03 — Gestionar el perfil
 
@@ -95,6 +103,10 @@ responsabilidades
   del usuario la admite (RF-05).
 - CA-03: El sistema rechaza el acceso a funcionalidades que no
   corresponden al rol del usuario (RF-05).
+- CA-04: Solo un administrador puede asignar o modificar los roles
+  Negocio/Vendedor, Repartidor y Administrador (RF-04, RF-93).
+- CA-05: Un administrador no puede cambiar su propio rol y siempre existe
+  al menos un administrador (RF-04, RF-93).
 
 ### 2.2 Negocios
 
@@ -912,6 +924,8 @@ desactivarlos
   roles (RF-92).
 - CA-02: El administrador puede asignar y modificar los roles de los
   usuarios (RF-93).
+- CA-03: El administrador no puede cambiar su propio rol y el sistema
+  mantiene siempre al menos un administrador (RF-93).
 
 ### HU-58 — Supervisar pedidos y entregas
 
@@ -1000,7 +1014,7 @@ movimiento de inventario y la entrega de una misma compra
 | HU-01 | RF-01 |
 | HU-02 | RF-02 |
 | HU-03 | RF-03 |
-| HU-04 | RF-04, RF-05 |
+| HU-04 | RF-04, RF-05, RF-93 |
 | HU-05 | RF-06 |
 | HU-06 | RF-07, RF-08 |
 | HU-07 | RF-09 |

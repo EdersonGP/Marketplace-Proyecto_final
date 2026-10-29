@@ -28,6 +28,15 @@ Los roles iniciales serán:
 - Repartidor.
 - Administrador.
 
+Reglas de asignación de roles (ADR-006; clarificaciones de
+`specs/001-usuarios-autenticacion-roles/`):
+
+- Cada usuario tiene exactamente un rol.
+- El usuario que se registra por cuenta propia recibe inicialmente el rol
+  Cliente y no puede elegir otro en el registro.
+- Los roles Negocio/Vendedor, Repartidor y Administrador los asigna un
+  Administrador (RF-93).
+
 ---
 
 ## 3.3 Gestión de negocios
@@ -247,6 +256,11 @@ definido en la arquitectura del sistema.
 | RF-94 | El sistema debe permitir al administrador consultar los pedidos de la plataforma. |
 | RF-95 | El sistema debe permitir al administrador consultar las entregas de la plataforma. |
 | RF-96 | El sistema debe impedir que usuarios sin el rol de administrador accedan a las funciones de administración. |
+
+Restricciones de la asignación de roles (RF-93, ADR-006): un administrador
+no puede cambiar su propio rol y siempre debe existir al menos un
+administrador. El primer administrador se crea mediante un mecanismo inicial
+controlado, no por el registro público.
 
 ---
 

@@ -125,6 +125,28 @@ implementación, manteniendo el principio de que cada actor accede
 
 ---
 
+## Reglas complementarias
+
+Las siguientes reglas concretan la decisión conceptual sin modificarla
+(clarificaciones de `specs/001-usuarios-autenticacion-roles/`):
+
+- **Rol inicial:** todo usuario que se registra por cuenta propia recibe el rol
+  Cliente. Los roles Negocio/Vendedor, Repartidor y Administrador solo los
+  asigna o modifica un Administrador.
+- **Administradores:** un Administrador no puede cambiar su propio rol y
+  siempre debe existir al menos un Administrador. El primer Administrador se
+  crea mediante un mecanismo inicial controlado, no por el registro público.
+- **Sesión:** vence tras un periodo de inactividad y se renueva con el uso.
+- **Intentos fallidos:** tras varios intentos consecutivos fallidos de inicio de
+  sesión se bloquea temporalmente el acceso de forma automática, sin revelar si
+  el usuario existe.
+- **Identificador de acceso:** el correo electrónico, único por usuario.
+
+El mecanismo técnico (sesión en servidor con identificador opaco y argon2id) se
+registra en ADR-009, que no altera esta decisión.
+
+---
+
 ## Relación con Clean Architecture
 
 Esta decisión se aplica siguiendo la organización definida en ADR-002:

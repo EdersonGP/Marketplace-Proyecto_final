@@ -158,6 +158,7 @@ decisiones descritas en este SDD.
 - `arquitectura/decisiones/ADR-006-autenticacion-autorizacion.md`
 - `arquitectura/decisiones/ADR-007-pedidos-multivendedor.md`
 - `arquitectura/decisiones/ADR-008-delivery.md`
+- `arquitectura/decisiones/ADR-009-stack-tecnologico-y-sesion.md`
 
 #### Documentación arquitectónica
 
@@ -1680,6 +1681,7 @@ componentes del sistema:
 | ADR-006 – Autenticación y autorización | Usuarios / Todos los módulos protegidos |
 | ADR-007 – Pedidos Multivendedor | Pedidos / Negocios / Inventario |
 | ADR-008 – Delivery | Delivery / Pedidos / Repartidores |
+| ADR-009 – Stack tecnológico y sesión | Infraestructura de todos los módulos / Usuarios y autenticación |
 
 ### 17.5. Cadena de trazabilidad
 
@@ -1918,10 +1920,10 @@ para establecer las decisiones arquitectónicas registradas mediante ADR.
 |---|---|
 | DA-01 — Escalabilidad | ADR-001 — Monolito Modular; ADR-005 — Estrategia de caché |
 | DA-02 — Rendimiento | ADR-001 — Monolito Modular; ADR-005 — Estrategia de caché |
-| DA-03 — Seguridad | ADR-002 — Clean Architecture; ADR-006 — Autenticación y autorización |
+| DA-03 — Seguridad | ADR-002 — Clean Architecture; ADR-006 — Autenticación y autorización; ADR-009 — Stack tecnológico y sesión |
 | DA-04 — Disponibilidad | ADR-001 — Monolito Modular; ADR-004 — Integración de pagos; ADR-008 — Delivery |
 | DA-05 — Consistencia | ADR-001 — Monolito Modular; ADR-003 — Consistencia del inventario; ADR-007 — Pedidos multivendedor |
-| DA-06 — Mantenibilidad | ADR-001 — Monolito Modular; ADR-002 — Clean Architecture; ADR-004 — Integración de pagos |
+| DA-06 — Mantenibilidad | ADR-001 — Monolito Modular; ADR-002 — Clean Architecture; ADR-004 — Integración de pagos; ADR-009 — Stack tecnológico y sesión |
 | DA-07 — Trazabilidad | ADR-006 — Autenticación y autorización; módulos de Auditoría y Pedidos |
 | DA-08 — Usabilidad | ADR-007 — Pedidos multivendedor; ADR-008 — Delivery |
 
@@ -1954,6 +1956,7 @@ módulos concretos del sistema.
 | ADR-006 — Autenticación y autorización | Usuarios, autenticación, autorización, Administración y módulos protegidos |
 | ADR-007 — Pedidos multivendedor | Carrito, Pedidos, Subpedidos, Negocios e Inventario |
 | ADR-008 — Gestión de delivery | Delivery, Pedidos, Repartidor, Notificaciones y Recojo |
+| ADR-009 — Stack tecnológico y sesión | Infraestructura de todos los módulos; Usuarios y autenticación; Base de datos |
 
 El diseño del pedido multivendedor utiliza un pedido general y subpedidos
 por negocio, permitiendo mantener la compra general del cliente y, al
