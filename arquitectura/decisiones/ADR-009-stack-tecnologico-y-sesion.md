@@ -60,6 +60,19 @@ Reglas que acompañan la decisión:
   acceden a él mediante su API pública (ADR-001).
 - El mecanismo de sesión implementa ADR-006 sin modificarlo: el rol se lee del
   usuario en cada solicitud y no se copia a la sesión.
+- **Herramientas de desarrollo**: para ejecutar las pruebas de integración y
+  de concurrencia sin depender de Docker ni de una instalación de PostgreSQL,
+  el proyecto incluye `npm run bd:local` (paquete de desarrollo
+  `embedded-postgres`), que levanta un PostgreSQL local. Es solo una
+  comodidad de desarrollo: no forma parte del despliegue y puede sustituirse
+  por cualquier servidor PostgreSQL configurado en `.env`.
+- **Protocolo seguro**: fuera del entorno local la aplicación rechaza las
+  solicitudes que no lleguen por HTTPS. Solo se confía en la cabecera
+  `X-Forwarded-Proto` de un proxy inverso cuando se declara explícitamente
+  (`CONFIANZA_PROXY=true`); por defecto no se confía en ella.
+- **Intentos de acceso**: el conteo de fallos de inicio de sesión se actualiza
+  de forma atómica por correo (bloqueo de fila en PostgreSQL), de modo que las
+  solicitudes simultáneas no evaden el límite.
 - La elección **no** fija todavía: el mecanismo de caché (ADR-005), el
   proveedor de pagos (ADR-004), el servicio de notificaciones, ni la
   tecnología del cliente web. Cada uno requerirá su propia decisión.
