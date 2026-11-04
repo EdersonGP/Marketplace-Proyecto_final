@@ -141,6 +141,7 @@ Las siguientes reglas concretan la decisión conceptual sin modificarla
   sesión se bloquea temporalmente el acceso de forma automática, sin revelar si
   el usuario existe.
 - **Identificador de acceso:** el correo electrónico, único por usuario.
+- **Negocios:** un usuario con rol Negocio/Vendedor puede registrar como máximo un negocio y solo el responsable puede actualizarlo, registrar su ubicación o cambiar su estado; cualquier usuario autenticado puede consultar su información pública. La política de acceso resuelve estas operaciones y la pertenencia al negocio propio (RNF-13); el módulo Negocios es el dueño de la asociación usuario–negocio (`specs/002-gestion-negocios/`).
 
 El mecanismo técnico (sesión en servidor con identificador opaco y argon2id) se
 registra en ADR-009, que no altera esta decisión.

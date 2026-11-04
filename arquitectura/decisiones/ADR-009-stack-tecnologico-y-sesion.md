@@ -65,7 +65,7 @@ Reglas que acompañan la decisión:
   el proyecto incluye `npm run bd:local` (paquete de desarrollo
   `embedded-postgres`), que levanta un PostgreSQL local. Es solo una
   comodidad de desarrollo: no forma parte del despliegue y puede sustituirse
-  por cualquier servidor PostgreSQL configurado en `.env`.
+  por cualquier servidor PostgreSQL configurado en `.env`. Las bases de datos del proyecto deben estar en codificación UTF-8; el servidor local se inicializa así y las pruebas recrean la base de pruebas si está en otra codificación.
 - **Protocolo seguro**: fuera del entorno local la aplicación rechaza las
   solicitudes que no lleguen por HTTPS. Solo se confía en la cabecera
   `X-Forwarded-Proto` de un proxy inverso cuando se declara explícitamente

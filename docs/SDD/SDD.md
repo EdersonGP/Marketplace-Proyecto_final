@@ -1337,6 +1337,8 @@ Sus responsabilidades incluyen:
 El módulo debe mantener el aislamiento de información entre diferentes
 negocios.
 
+Cada usuario con rol Negocio/Vendedor tiene como máximo un negocio, del que es responsable; este módulo es el dueño de esa relación y la expone a los demás módulos solo mediante su contrato público. La información pública de un negocio, incluido su estado, es consultable por cualquier usuario autenticado.
+
 ### 11.3. Productos y catálogo
 
 Este módulo administra los productos que los negocios publican dentro

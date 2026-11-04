@@ -7,6 +7,10 @@ export enum Operacion {
   CONSULTAR_PERFIL = 'CONSULTAR_PERFIL',
   MODIFICAR_PERFIL = 'MODIFICAR_PERFIL',
   CAMBIAR_ROL = 'CAMBIAR_ROL',
+  REGISTRAR_NEGOCIO = 'REGISTRAR_NEGOCIO',
+  ACTUALIZAR_NEGOCIO = 'ACTUALIZAR_NEGOCIO',
+  CAMBIAR_ESTADO_NEGOCIO = 'CAMBIAR_ESTADO_NEGOCIO',
+  CONSULTAR_NEGOCIO = 'CONSULTAR_NEGOCIO',
 }
 
 /** Recurso sobre el que se opera: a quién pertenece y, si aplica, de qué negocio es. */
@@ -33,8 +37,11 @@ export class PoliticaAcceso {
   ): Decision {
     if (!actor) return rechazo(MotivoRechazo.SIN_SESION);
 
-    // Un Negocio/Vendedor solo accede a recursos de su propio negocio (FR-010).
+    // Un Negocio/Vendedor solo accede a recursos de su propio negocio (FR-010). La consulta de la
+    // información pública de un negocio es la única excepción: es de solo lectura y abierta a
+    // cualquier usuario autenticado (funcionalidad 002, FR-010).
     if (
+      operacion !== Operacion.CONSULTAR_NEGOCIO &&
       recurso.negocioId !== undefined &&
       actor.rol === Rol.NEGOCIO_VENDEDOR &&
       actor.negocioId !== recurso.negocioId
@@ -55,6 +62,21 @@ export class PoliticaAcceso {
         if (actor.rol !== Rol.ADMINISTRADOR) return rechazo(MotivoRechazo.ROL);
         // Un Administrador no cambia su propio rol (FR-014b).
         if (recurso.usuarioId === actor.usuarioId) return rechazo(MotivoRechazo.ROL);
+        return PERMITIDO;
+
+      case Operacion.REGISTRAR_NEGOCIO:
+        return actor.rol === Rol.NEGOCIO_VENDEDOR ? PERMITIDO : rechazo(MotivoRechazo.ROL);
+
+      case Operacion.ACTUALIZAR_NEGOCIO:
+      case Operacion.CAMBIAR_ESTADO_NEGOCIO:
+        if (actor.rol !== Rol.NEGOCIO_VENDEDOR) return rechazo(MotivoRechazo.ROL);
+        // Solo el responsable gestiona su negocio (RNF-13); un negocio ajeno, inexistente o un
+        // actor sin negocio propio se rechazan por igual.
+        return recurso.negocioId !== undefined && recurso.negocioId === actor.negocioId
+          ? PERMITIDO
+          : rechazo(MotivoRechazo.PERTENENCIA);
+
+      case Operacion.CONSULTAR_NEGOCIO:
         return PERMITIDO;
 
       default:

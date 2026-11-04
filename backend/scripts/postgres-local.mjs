@@ -23,6 +23,8 @@ const servidor = new EmbeddedPostgres({
   password: process.env.BD_CONTRASENA ?? '',
   port: Number(process.env.BD_PUERTO ?? 5432),
   persistent: true,
+  // Las bases deben guardar cualquier texto Unicode (en Windows el valor por defecto es WIN1252).
+  initdbFlags: ['--encoding=UTF8'],
 });
 
 if (!existsSync(join(directorio, 'PG_VERSION'))) await servidor.initialise();

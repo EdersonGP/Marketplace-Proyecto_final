@@ -14,12 +14,17 @@ export async function asegurarBaseDatosDePruebas(): Promise<void> {
   });
   await admin.connect();
   try {
-    const existe = await admin.query('SELECT 1 FROM pg_database WHERE datname = $1', [
-      baseDatos.nombre,
-    ]);
-    if (existe.rowCount === 0) {
-      // El nombre proviene de la configuración, no de entrada de usuarios.
-      await admin.query(`CREATE DATABASE "${baseDatos.nombre.replace(/"/g, '')}"`);
+    const nombre = baseDatos.nombre.replace(/"/g, ''); // viene de la configuración, no de usuarios
+    const existe = await admin.query(
+      'SELECT pg_encoding_to_char(encoding) AS codificacion FROM pg_database WHERE datname = $1',
+      [baseDatos.nombre],
+    );
+    // La base de pruebas es desechable: si no está en UTF-8 (no guardaría texto Unicode) se recrea.
+    if (existe.rowCount !== 0 && existe.rows[0].codificacion !== 'UTF8') {
+      await admin.query(`DROP DATABASE "${nombre}"`);
+    }
+    if (existe.rowCount === 0 || existe.rows[0].codificacion !== 'UTF8') {
+      await admin.query(`CREATE DATABASE "${nombre}" ENCODING 'UTF8' TEMPLATE template0`);
     }
   } finally {
     await admin.end();

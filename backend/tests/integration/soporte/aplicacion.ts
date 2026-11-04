@@ -4,6 +4,7 @@ import { DataSource } from 'typeorm';
 import { configurarAplicacion } from '../../../src/compartido/configurar-aplicacion';
 import { cargarConfiguracion } from '../../../src/config/configuracion';
 import { AppModule } from '../../../src/app.module';
+import { RELOJ as RELOJ_NEGOCIOS } from '../../../src/modules/negocios/aplicacion/puertos/reloj';
 import { RELOJ } from '../../../src/modules/usuarios/aplicacion/puertos/reloj';
 import {
   Actor,
@@ -58,6 +59,8 @@ export async function crearAplicacion(
 
   const modulo = await Test.createTestingModule({ imports: [AppModule, ModuloConsumidor] })
     .overrideProvider(RELOJ)
+    .useValue(reloj)
+    .overrideProvider(RELOJ_NEGOCIOS)
     .useValue(reloj)
     .compile();
   const app = modulo.createNestApplication();

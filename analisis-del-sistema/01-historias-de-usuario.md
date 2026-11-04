@@ -123,6 +123,8 @@ responsabilidades
 - CA-01: El sistema permite registrar un negocio (RF-06).
 - CA-02: El negocio registrado queda asociado al usuario que lo registró
   (RF-06, RF-04).
+- CA-03: Un usuario puede tener como máximo un negocio (RF-06).
+- CA-04: El negocio queda activo al registrarse (RF-06, RF-09).
 
 ### HU-06 — Actualizar la información y la ubicación del negocio
 
@@ -139,6 +141,7 @@ ubicación
 - CA-02: El negocio puede registrar su ubicación (RF-08).
 - CA-03: Un negocio no puede modificar la información de otro negocio
   (RF-05).
+- CA-04: La ubicación del negocio es una dirección en texto (RF-08).
 
 ### HU-07 — Activar o desactivar temporalmente el negocio
 
@@ -154,6 +157,8 @@ ubicación
   (RF-09).
 - CA-02: El estado del negocio es consultable como parte de su
   información (RF-09, RF-10).
+- CA-03: Un negocio desactivado sigue siendo consultable y muestra su
+  estado (RF-09, RF-10).
 
 ### HU-08 — Consultar la información pública de un negocio
 
@@ -169,6 +174,8 @@ ubicación
   (RF-10).
 - CA-02: La información incluye su ubicación cuando ha sido registrada
   (RF-08, RF-10).
+- CA-03: La información pública no incluye datos del usuario responsable
+  del negocio (RF-10).
 
 ### 2.3 Productos
 

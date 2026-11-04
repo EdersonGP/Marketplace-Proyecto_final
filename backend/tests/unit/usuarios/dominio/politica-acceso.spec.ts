@@ -118,3 +118,115 @@ describe('PoliticaAcceso', () => {
     });
   });
 });
+
+// Funcionalidad 002 · HU-05 a HU-08 · FR-010, FR-013, FR-014, SC-002, SC-003
+describe('PoliticaAcceso: operaciones de negocio', () => {
+  const OPERACIONES_DE_NEGOCIO = [
+    Operacion.REGISTRAR_NEGOCIO,
+    Operacion.ACTUALIZAR_NEGOCIO,
+    Operacion.CAMBIAR_ESTADO_NEGOCIO,
+    Operacion.CONSULTAR_NEGOCIO,
+  ];
+
+  it.each(OPERACIONES_DE_NEGOCIO)('%s sin actor se rechaza con SIN_SESION', (operacion) => {
+    expect(PoliticaAcceso.permitir(null, operacion, { negocioId: 'X' })).toEqual({
+      permitido: false,
+      motivo: MotivoRechazo.SIN_SESION,
+    });
+    expect(PoliticaAcceso.permitir(undefined, operacion)).toEqual({
+      permitido: false,
+      motivo: MotivoRechazo.SIN_SESION,
+    });
+  });
+
+  describe('REGISTRAR_NEGOCIO', () => {
+    it('permite a un Negocio/Vendedor', () => {
+      expect(
+        PoliticaAcceso.permitir(actor(Rol.NEGOCIO_VENDEDOR), Operacion.REGISTRAR_NEGOCIO),
+      ).toEqual({
+        permitido: true,
+      });
+    });
+
+    it.each([Rol.CLIENTE, Rol.REPARTIDOR, Rol.ADMINISTRADOR])(
+      'rechaza al rol %s con ROL',
+      (rol) => {
+        expect(PoliticaAcceso.permitir(actor(rol), Operacion.REGISTRAR_NEGOCIO)).toEqual({
+          permitido: false,
+          motivo: MotivoRechazo.ROL,
+        });
+      },
+    );
+  });
+
+  describe.each([Operacion.ACTUALIZAR_NEGOCIO, Operacion.CAMBIAR_ESTADO_NEGOCIO])(
+    '%s',
+    (operacion) => {
+      it('permite al Negocio/Vendedor sobre su propio negocio', () => {
+        expect(
+          PoliticaAcceso.permitir(actor(Rol.NEGOCIO_VENDEDOR, 'u1', 'X'), operacion, {
+            negocioId: 'X',
+          }),
+        ).toEqual({ permitido: true });
+      });
+
+      it('rechaza con PERTENENCIA al responsable del negocio X sobre el negocio Y', () => {
+        expect(
+          PoliticaAcceso.permitir(actor(Rol.NEGOCIO_VENDEDOR, 'u1', 'X'), operacion, {
+            negocioId: 'Y',
+          }),
+        ).toEqual({ permitido: false, motivo: MotivoRechazo.PERTENENCIA });
+      });
+
+      it('rechaza con PERTENENCIA a un Negocio/Vendedor que aún no tiene negocio', () => {
+        expect(
+          PoliticaAcceso.permitir(actor(Rol.NEGOCIO_VENDEDOR), operacion, { negocioId: 'Y' }),
+        ).toEqual({ permitido: false, motivo: MotivoRechazo.PERTENENCIA });
+      });
+
+      it('rechaza con PERTENENCIA cuando el recurso no indica negocio', () => {
+        expect(
+          PoliticaAcceso.permitir(actor(Rol.NEGOCIO_VENDEDOR, 'u1', 'X'), operacion, {}),
+        ).toEqual({ permitido: false, motivo: MotivoRechazo.PERTENENCIA });
+      });
+
+      it.each([Rol.CLIENTE, Rol.REPARTIDOR, Rol.ADMINISTRADOR])(
+        'rechaza al rol %s con ROL',
+        (rol) => {
+          expect(
+            PoliticaAcceso.permitir(actor(rol, 'u1', 'X'), operacion, { negocioId: 'X' }),
+          ).toEqual({ permitido: false, motivo: MotivoRechazo.ROL });
+        },
+      );
+    },
+  );
+
+  describe('CONSULTAR_NEGOCIO', () => {
+    it.each(Object.values(Rol))('permite al rol %s sobre cualquier negocio', (rol) => {
+      expect(
+        PoliticaAcceso.permitir(actor(rol, 'u1'), Operacion.CONSULTAR_NEGOCIO, { negocioId: 'Y' }),
+      ).toEqual({ permitido: true });
+    });
+
+    it('permite a un Negocio/Vendedor con su negocio X consultar el negocio Y (exenta de pertenencia)', () => {
+      expect(
+        PoliticaAcceso.permitir(
+          actor(Rol.NEGOCIO_VENDEDOR, 'u1', 'X'),
+          Operacion.CONSULTAR_NEGOCIO,
+          {
+            negocioId: 'Y',
+          },
+        ),
+      ).toEqual({ permitido: true });
+    });
+  });
+
+  it('la regla genérica de pertenencia de la funcionalidad 001 sigue aplicando fuera de la consulta', () => {
+    expect(
+      PoliticaAcceso.permitir(actor(Rol.NEGOCIO_VENDEDOR, 'u1', 'X'), Operacion.CONSULTAR_PERFIL, {
+        usuarioId: 'u1',
+        negocioId: 'Y',
+      }),
+    ).toEqual({ permitido: false, motivo: MotivoRechazo.PERTENENCIA });
+  });
+});

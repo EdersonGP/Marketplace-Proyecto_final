@@ -59,6 +59,14 @@ La información del negocio podrá incluir:
 - Información de contacto.
 - Estado del negocio.
 
+Reglas de la gestión de negocios (funcionalidad `specs/002-gestion-negocios/`):
+
+- Un usuario con rol Negocio/Vendedor tiene como máximo un negocio.
+- Solo el nombre es obligatorio; la categoría y el horario de atención son texto libre.
+- Un negocio nuevo queda activo; solo su responsable lo activa o desactiva (RF-09).
+- La ubicación (RF-08) es una dirección en texto, opcional.
+- La información pública (RF-10) está disponible para cualquier usuario autenticado, incluye el estado (un negocio desactivado sigue siendo consultable) y nunca incluye datos del responsable.
+
 ---
 
 ## 3.4 Gestión de productos

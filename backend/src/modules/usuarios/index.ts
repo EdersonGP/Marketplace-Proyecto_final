@@ -9,3 +9,4 @@ export { GuardiaAutenticacion } from './presentacion/guardia-autenticacion';
 export { GuardiaRoles } from './presentacion/guardia-roles';
 export { Roles } from './presentacion/roles.decorator';
 export { ActorActual } from './presentacion/solicitud-autenticada';
+export { MotivoRechazo, TipoEventoSeguridad } from './dominio/eventos-seguridad';
