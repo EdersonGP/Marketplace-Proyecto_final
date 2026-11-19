@@ -143,6 +143,8 @@ Las siguientes reglas concretan la decisión conceptual sin modificarla
 - **Identificador de acceso:** el correo electrónico, único por usuario.
 - **Negocios:** un usuario con rol Negocio/Vendedor puede registrar como máximo un negocio y solo el responsable puede actualizarlo, registrar su ubicación o cambiar su estado; cualquier usuario autenticado puede consultar su información pública. La política de acceso resuelve estas operaciones y la pertenencia al negocio propio (RNF-13); el módulo Negocios es el dueño de la asociación usuario–negocio (`specs/002-gestion-negocios/`).
 
+- **Productos:** solo un usuario con rol Negocio/Vendedor que tenga negocio registra productos, y solo el responsable de un negocio los consulta, actualiza, activa o desactiva y publica o despublica. El negocio del producto se toma de la sesión, nunca de la entrada. La política resuelve rol y pertenencia (RNF-13) y un producto ajeno o inexistente se rechaza igual, sin revelar si existe; Productos obtiene el negocio del actor por el contrato público de Negocios (`specs/003-gestion-productos/`).
+
 El mecanismo técnico (sesión en servidor con identificador opaco y argon2id) se
 registra en ADR-009, que no altera esta decisión.
 

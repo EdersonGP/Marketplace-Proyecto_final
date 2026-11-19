@@ -16,10 +16,18 @@
     "test:unit": "jest --passWithNoTests --selectProjects unit",
     "test:integration": "jest --passWithNoTests --selectProjects integration --runInBand",
     "test:concurrency": "jest --passWithNoTests --selectProjects concurrency --runInBand",
+    "test:coverage": "jest --coverage --runInBand --coverageDirectory=../reports/quality/coverage",
     "migration:run": "node --env-file-if-exists=.env ./node_modules/typeorm/cli-ts-node-commonjs.js migration:run -d src/infraestructura/data-source.ts",
     "migration:revert": "node --env-file-if-exists=.env ./node_modules/typeorm/cli-ts-node-commonjs.js migration:revert -d src/infraestructura/data-source.ts",
     "admin:crear": "node --env-file-if-exists=.env -r ts-node/register scripts/crear-primer-administrador.ts",
-    "bd:local": "node scripts/postgres-local.mjs"
+    "bd:local": "node scripts/postgres-local.mjs",
+    "calidad:cobertura": "node scripts/calidad/resumen-cobertura.mjs",
+    "calidad:lint": "eslint \"{src,tests,scripts}/**/*.ts\" -f json -o ../reports/quality/maintainability/eslint.json",
+    "calidad:complejidad": "eslint \"src/**/*.ts\" --rule \"complexity: [warn, 10]\" -f json -o ../reports/quality/maintainability/complejidad.json",
+    "calidad:duplicacion": "npx --yes jscpd@4 src --min-lines 8 --min-tokens 70 --reporters json --output ../reports/quality/maintainability",
+    "calidad:interoperabilidad": "jest --selectProjects integration --runInBand tests/integration/interoperabilidad --json --outputFile=../reports/quality/interoperability/resultado-jest.json",
+    "calidad:resumen": "node scripts/calidad/consolidar-calidad.mjs",
+    "calidad:postman": "node scripts/calidad/ejecutar-postman.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.8",
@@ -45,6 +53,7 @@
     "@types/node": "^22.20.5",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
+    "ajv": "^8.20.0",
     "embedded-postgres": "^18.6.0-beta.19",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.8",
@@ -54,7 +63,8 @@
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.72.1"
+    "typescript-eslint": "^8.72.1",
+    "yaml": "^2.9.1"
   },
   "allowScripts": {
     "argon2@0.45.1": true,

@@ -1,0 +1,234 @@
+{
+  "total": {
+    "lines": 98.21,
+    "statements": 97.31,
+    "functions": 97.48,
+    "branches": 90.32
+  },
+  "grupos": [
+    {
+      "grupo": "auditoria",
+      "lines": 95.45,
+      "statements": 96.43,
+      "functions": 66.67,
+      "branches": 75,
+      "lineasTotales": 22
+    },
+    {
+      "grupo": "auditoria/aplicacion",
+      "lines": 100,
+      "statements": 100,
+      "functions": null,
+      "branches": null,
+      "lineasTotales": 1
+    },
+    {
+      "grupo": "auditoria/infraestructura",
+      "lines": 93.33,
+      "statements": 94.74,
+      "functions": 66.67,
+      "branches": 75,
+      "lineasTotales": 15
+    },
+    {
+      "grupo": "auditoria/modulo",
+      "lines": 100,
+      "statements": 100,
+      "functions": null,
+      "branches": null,
+      "lineasTotales": 6
+    },
+    {
+      "grupo": "negocios",
+      "lines": 99.01,
+      "statements": 97.6,
+      "functions": 98.53,
+      "branches": 89.36,
+      "lineasTotales": 302
+    },
+    {
+      "grupo": "negocios/aplicacion",
+      "lines": 100,
+      "statements": 95.92,
+      "functions": 100,
+      "branches": 80,
+      "lineasTotales": 90
+    },
+    {
+      "grupo": "negocios/dominio",
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 100,
+      "lineasTotales": 92
+    },
+    {
+      "grupo": "negocios/infraestructura",
+      "lines": 94.59,
+      "statements": 95.24,
+      "functions": 87.5,
+      "branches": 90,
+      "lineasTotales": 37
+    },
+    {
+      "grupo": "negocios/modulo",
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": null,
+      "lineasTotales": 23
+    },
+    {
+      "grupo": "negocios/presentacion",
+      "lines": 98.33,
+      "statements": 97.1,
+      "functions": 100,
+      "branches": 78.57,
+      "lineasTotales": 60
+    },
+    {
+      "grupo": "productos",
+      "lines": 99.09,
+      "statements": 98.63,
+      "functions": 98.57,
+      "branches": 93.98,
+      "lineasTotales": 331
+    },
+    {
+      "grupo": "productos/aplicacion",
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 83.33,
+      "lineasTotales": 82
+    },
+    {
+      "grupo": "productos/dominio",
+      "lines": 100,
+      "statements": 99.26,
+      "functions": 100,
+      "branches": 98.86,
+      "lineasTotales": 121
+    },
+    {
+      "grupo": "productos/dominio+aplicacion",
+      "lines": 100,
+      "statements": 99.54,
+      "functions": 100,
+      "branches": 96.23,
+      "lineasTotales": 203
+    },
+    {
+      "grupo": "productos/infraestructura",
+      "lines": 95.83,
+      "statements": 96.43,
+      "functions": 90.91,
+      "branches": 94.12,
+      "lineasTotales": 48
+    },
+    {
+      "grupo": "productos/modulo",
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": null,
+      "lineasTotales": 25
+    },
+    {
+      "grupo": "productos/presentacion",
+      "lines": 98.18,
+      "statements": 96.77,
+      "functions": 100,
+      "branches": 70,
+      "lineasTotales": 55
+    },
+    {
+      "grupo": "transversal",
+      "lines": 97.22,
+      "statements": 97.56,
+      "functions": 100,
+      "branches": 76.74,
+      "lineasTotales": 72
+    },
+    {
+      "grupo": "transversal/app.module.ts",
+      "lines": 100,
+      "statements": 100,
+      "functions": null,
+      "branches": null,
+      "lineasTotales": 9
+    },
+    {
+      "grupo": "transversal/compartido",
+      "lines": 95,
+      "statements": 95.45,
+      "functions": 100,
+      "branches": 77.27,
+      "lineasTotales": 40
+    },
+    {
+      "grupo": "transversal/config",
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": 76.19,
+      "lineasTotales": 10
+    },
+    {
+      "grupo": "transversal/infraestructura",
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": null,
+      "lineasTotales": 13
+    },
+    {
+      "grupo": "usuarios",
+      "lines": 97.56,
+      "statements": 96.48,
+      "functions": 96.85,
+      "branches": 91.36,
+      "lineasTotales": 616
+    },
+    {
+      "grupo": "usuarios/aplicacion",
+      "lines": 96,
+      "statements": 93.55,
+      "functions": 95.45,
+      "branches": 86.36,
+      "lineasTotales": 175
+    },
+    {
+      "grupo": "usuarios/dominio",
+      "lines": 98.35,
+      "statements": 97.5,
+      "functions": 96.55,
+      "branches": 96.88,
+      "lineasTotales": 182
+    },
+    {
+      "grupo": "usuarios/infraestructura",
+      "lines": 96.59,
+      "statements": 97.09,
+      "functions": 95,
+      "branches": 94.12,
+      "lineasTotales": 88
+    },
+    {
+      "grupo": "usuarios/modulo",
+      "lines": 100,
+      "statements": 100,
+      "functions": 100,
+      "branches": null,
+      "lineasTotales": 41
+    },
+    {
+      "grupo": "usuarios/presentacion",
+      "lines": 98.46,
+      "statements": 97.33,
+      "functions": 100,
+      "branches": 78.13,
+      "lineasTotales": 130
+    }
+  ]
+}

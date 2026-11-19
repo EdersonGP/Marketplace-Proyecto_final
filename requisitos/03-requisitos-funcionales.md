@@ -81,6 +81,14 @@ Reglas de la gestión de negocios (funcionalidad `specs/002-gestion-negocios/`):
 | RF-16 | El sistema debe permitir registrar información descriptiva del producto. |
 | RF-17 | El sistema debe permitir publicar productos en el catálogo del negocio. |
 
+Reglas de la gestión de productos (funcionalidad `specs/003-gestion-productos/`):
+
+- Solo el responsable de un negocio (rol Negocio/Vendedor) registra y gestiona los productos de su negocio; un producto ajeno o inexistente se rechaza por igual.
+- Solo el nombre es obligatorio; la descripción es opcional (RF-16) y la categoría es **una** de la lista predefinida por el sistema (RF-15); su gestión queda fuera de alcance.
+- El precio (RF-14) es opcional al registrar y obligatorio para publicar; es mayor que cero, con hasta 2 decimales.
+- Un producto nuevo queda activo y no publicado. La actividad (RF-13) y la publicación (RF-17) son independientes; existe la acción de despublicar.
+- La consulta del catálogo por los Clientes (RF-18 en adelante) no forma parte de esta funcionalidad.
+
 ---
 
 ## 3.5 Catálogo y búsqueda

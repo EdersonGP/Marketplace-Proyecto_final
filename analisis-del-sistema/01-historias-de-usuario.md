@@ -224,6 +224,11 @@ categoría
 - CA-02: Un producto desactivado no puede agregarse al carrito (RF-13,
   RF-32).
 
+> **Estado de implementación (funcionalidad 003):** el estado del producto (activo o
+> desactivado) está implementado y es consultable por el responsable (CA-01). CA-02 depende
+> del módulo Carrito (RF-32), todavía **PLANIFICADO**: lo que la funcionalidad 003 garantiza es que
+> el estado exista y esté disponible para que Carrito aplique la restricción.
+
 ### HU-12 — Publicar productos en el catálogo
 
 **Como:** Negocio/Vendedor
@@ -237,6 +242,11 @@ categoría
 - CA-01: El negocio puede publicar un producto en su catálogo (RF-17).
 - CA-02: Los productos publicados pueden ser consultados por los clientes
   (RF-17, RF-18).
+
+> **Estado de implementación (funcionalidad 003):** publicar y despublicar productos (CA-01)
+> está implementado; un producto solo se publica si tiene precio. CA-02 depende de la consulta
+> del catálogo por los Clientes (RF-18), módulo Catálogo todavía **PLANIFICADO**: la funcionalidad 003
+> garantiza el estado de publicación sobre el que ese módulo se apoyará.
 
 ### 2.4 Catálogo y búsqueda
 

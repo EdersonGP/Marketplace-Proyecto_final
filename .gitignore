@@ -7,3 +7,6 @@ coverage/
 !.env.example
 .DS_Store
 Thumbs.db
+
+# La evidencia de calidad medida (reports/quality/) sí se versiona, incluida la cobertura
+!reports/quality/coverage/

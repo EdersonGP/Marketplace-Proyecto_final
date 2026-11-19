@@ -85,5 +85,7 @@ Solicitud: `{ "estado": "ACTIVO" | "DESACTIVADO" }`.
 
 ## Contrato para otros módulos (interno)
 
-El módulo `negocios/index.ts` exporta únicamente `NegociosModule`. Cómo otros módulos obtendrán el
-negocio de un actor (Productos, Inventario, Pedidos) se define cuando esos módulos lo requieran.
+El módulo `negocios/index.ts` exporta `NegociosModule` y el caso de uso de solo lectura
+`ObtenerNegocioDelResponsable.ejecutar(usuarioId): Promise<string | null>` (identificador del negocio del
+responsable o `null`), que usa el módulo Productos (funcionalidad 003). Inventario y Pedidos definirán qué
+más necesitan cuando se implementen.

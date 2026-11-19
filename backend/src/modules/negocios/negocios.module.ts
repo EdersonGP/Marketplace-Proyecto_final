@@ -11,6 +11,7 @@ import { RELOJ, Reloj } from './aplicacion/puertos/reloj';
 import { ActualizarNegocio } from './aplicacion/actualizar-negocio';
 import { CambiarEstadoNegocio } from './aplicacion/cambiar-estado-negocio';
 import { ConsultarNegocio } from './aplicacion/consultar-negocio';
+import { ObtenerNegocioDelResponsable } from './aplicacion/obtener-negocio-del-responsable';
 import { RegistrarNegocio } from './aplicacion/registrar-negocio';
 import { RegistrarUbicacion } from './aplicacion/registrar-ubicacion';
 import { NegocioRepositorioTypeorm } from './infraestructura/negocio-repositorio.typeorm';
@@ -61,6 +62,11 @@ import { NegociosController } from './presentacion/negocios.controller';
       ) => new RegistrarUbicacion(negocios, reloj, auditoria),
     },
     {
+      provide: ObtenerNegocioDelResponsable,
+      inject: [NEGOCIO_REPOSITORIO],
+      useFactory: (negocios: NegocioRepositorio) => new ObtenerNegocioDelResponsable(negocios),
+    },
+    {
       provide: CambiarEstadoNegocio,
       inject: [NEGOCIO_REPOSITORIO, RELOJ, REGISTRO_EVENTOS_SEGURIDAD],
       useFactory: (
@@ -70,5 +76,6 @@ import { NegociosController } from './presentacion/negocios.controller';
       ) => new CambiarEstadoNegocio(negocios, reloj, auditoria),
     },
   ],
+  exports: [ObtenerNegocioDelResponsable],
 })
 export class NegociosModule {}

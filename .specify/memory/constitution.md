@@ -64,7 +64,7 @@ aprobadas; el código es el último eslabón de esa cadena, no su origen.
 ### II. Trazabilidad extremo a extremo
 
 Todo artefacto MUST poder rastrearse a lo largo de la cadena documentada en el
-SDD (§17): requisitos → atributos de calidad → drivers (DA-01 a DA-08) →
+SDD (§6 y §18): requisitos → atributos de calidad → drivers (DA-01 a DA-08) →
 decisiones (ADR) → módulos y componentes → código y pruebas.
 
 - Cada especificación, plan y tarea MUST citar los identificadores que

@@ -47,3 +47,4 @@ La solución se organizará conceptualmente en cuatro capas:
 │             INFRAESTRUCTURA              │
 │ Persistencia / Servicios externos        │
 └──────────────────────────────────────────┘
+```

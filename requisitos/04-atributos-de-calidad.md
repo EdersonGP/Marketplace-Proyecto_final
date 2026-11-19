@@ -207,3 +207,4 @@ Cliente B → solicita 3
 
    El sistema debe impedir
        la sobreventa
+```

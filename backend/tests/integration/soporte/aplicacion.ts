@@ -5,6 +5,7 @@ import { configurarAplicacion } from '../../../src/compartido/configurar-aplicac
 import { cargarConfiguracion } from '../../../src/config/configuracion';
 import { AppModule } from '../../../src/app.module';
 import { RELOJ as RELOJ_NEGOCIOS } from '../../../src/modules/negocios/aplicacion/puertos/reloj';
+import { RELOJ as RELOJ_PRODUCTOS } from '../../../src/modules/productos/aplicacion/puertos/reloj';
 import { RELOJ } from '../../../src/modules/usuarios/aplicacion/puertos/reloj';
 import {
   Actor,
@@ -61,6 +62,8 @@ export async function crearAplicacion(
     .overrideProvider(RELOJ)
     .useValue(reloj)
     .overrideProvider(RELOJ_NEGOCIOS)
+    .useValue(reloj)
+    .overrideProvider(RELOJ_PRODUCTOS)
     .useValue(reloj)
     .compile();
   const app = modulo.createNestApplication();

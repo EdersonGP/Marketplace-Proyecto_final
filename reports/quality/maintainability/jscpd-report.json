@@ -1,0 +1,1429 @@
+{
+  "statistics": {
+    "detectionDate": "2026-11-05T05:09:36.253Z",
+    "formats": {
+      "typescript": {
+        "sources": {
+          "src/modules/usuarios/presentacion/dto/sesion.dto.ts": {
+            "lines": 13,
+            "tokens": 81,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/presentacion/dto/registro.dto.ts": {
+            "lines": 25,
+            "tokens": 120,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/presentacion/dto/perfil.dto.ts": {
+            "lines": 17,
+            "tokens": 93,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/presentacion/dto/cambiar-rol.dto.ts": {
+            "lines": 7,
+            "tokens": 37,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/aplicacion/puertos/usuario-repositorio.ts": {
+            "lines": 23,
+            "tokens": 193,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/aplicacion/puertos/sesion-repositorio.ts": {
+            "lines": 9,
+            "tokens": 89,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/aplicacion/puertos/intento-acceso-repositorio.ts": {
+            "lines": 13,
+            "tokens": 74,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/presentacion/dto/registro-producto.dto.ts": {
+            "lines": 28,
+            "tokens": 146,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/presentacion/dto/publicacion-producto.dto.ts": {
+            "lines": 7,
+            "tokens": 37,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/presentacion/dto/estado-producto.dto.ts": {
+            "lines": 7,
+            "tokens": 37,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/presentacion/dto/actualizar-producto.dto.ts": {
+            "lines": 28,
+            "tokens": 157,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/aplicacion/puertos/producto-repositorio.ts": {
+            "lines": 24,
+            "tokens": 182,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/aplicacion/puertos/negocio-del-actor.ts": {
+            "lines": 9,
+            "tokens": 45,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/presentacion/dto/ubicacion.dto.ts": {
+            "lines": 9,
+            "tokens": 76,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/presentacion/dto/registro-negocio.dto.ts": {
+            "lines": 32,
+            "tokens": 178,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 21,
+            "duplicatedTokens": 130,
+            "percentage": 65.63,
+            "percentageTokens": 73.03,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/presentacion/dto/estado.dto.ts": {
+            "lines": 7,
+            "tokens": 37,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/presentacion/dto/actualizar-negocio.dto.ts": {
+            "lines": 33,
+            "tokens": 189,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 21,
+            "duplicatedTokens": 130,
+            "percentage": 63.64,
+            "percentageTokens": 68.78,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/aplicacion/puertos/negocio-repositorio.ts": {
+            "lines": 18,
+            "tokens": 174,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/auditoria/aplicacion/puertos/registro-eventos-seguridad.ts": {
+            "lines": 15,
+            "tokens": 98,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/presentacion/usuarios.controller.ts": {
+            "lines": 25,
+            "tokens": 295,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/presentacion/solicitud-autenticada.ts": {
+            "lines": 22,
+            "tokens": 194,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/presentacion/roles.decorator.ts": {
+            "lines": 7,
+            "tokens": 68,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/presentacion/perfil.controller.ts": {
+            "lines": 38,
+            "tokens": 327,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/presentacion/guardia-roles.ts": {
+            "lines": 53,
+            "tokens": 480,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/presentacion/guardia-autenticacion.ts": {
+            "lines": 53,
+            "tokens": 451,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/presentacion/filtro-errores-dominio.ts": {
+            "lines": 42,
+            "tokens": 379,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/presentacion/auth.controller.ts": {
+            "lines": 73,
+            "tokens": 630,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/infraestructura/usuario.entidad.ts": {
+            "lines": 28,
+            "tokens": 267,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/infraestructura/usuario-repositorio.typeorm.ts": {
+            "lines": 109,
+            "tokens": 1050,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/infraestructura/sesion.entidad.ts": {
+            "lines": 19,
+            "tokens": 190,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/infraestructura/sesion-repositorio.typeorm.ts": {
+            "lines": 43,
+            "tokens": 400,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/infraestructura/reloj-sistema.ts": {
+            "lines": 7,
+            "tokens": 49,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/infraestructura/intento-acceso.entidad.ts": {
+            "lines": 13,
+            "tokens": 140,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/infraestructura/intento-acceso-repositorio.typeorm.ts": {
+            "lines": 45,
+            "tokens": 345,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/infraestructura/hash-credenciales.argon2.ts": {
+            "lines": 20,
+            "tokens": 171,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/dominio/usuario.ts": {
+            "lines": 157,
+            "tokens": 1641,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/dominio/sesion.ts": {
+            "lines": 77,
+            "tokens": 693,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/dominio/rol.ts": {
+            "lines": 12,
+            "tokens": 119,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/dominio/politica-acceso.ts": {
+            "lines": 108,
+            "tokens": 904,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/dominio/intento-acceso.ts": {
+            "lines": 62,
+            "tokens": 541,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/dominio/eventos-seguridad.ts": {
+            "lines": 16,
+            "tokens": 107,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/dominio/errores.ts": {
+            "lines": 57,
+            "tokens": 341,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/dominio/actor.ts": {
+            "lines": 9,
+            "tokens": 49,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/aplicacion/validar-sesion.ts": {
+            "lines": 40,
+            "tokens": 393,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/aplicacion/registrar-usuario.ts": {
+            "lines": 65,
+            "tokens": 513,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/aplicacion/perfil.ts": {
+            "lines": 51,
+            "tokens": 421,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/aplicacion/parametros-seguridad.ts": {
+            "lines": 8,
+            "tokens": 46,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/aplicacion/obtener-perfil.ts": {
+            "lines": 30,
+            "tokens": 283,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/aplicacion/iniciar-sesion.ts": {
+            "lines": 119,
+            "tokens": 1131,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/aplicacion/crear-primer-administrador.ts": {
+            "lines": 52,
+            "tokens": 479,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/aplicacion/cerrar-sesion.ts": {
+            "lines": 47,
+            "tokens": 499,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/aplicacion/cambiar-rol-usuario.ts": {
+            "lines": 84,
+            "tokens": 781,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/aplicacion/actualizar-perfil.ts": {
+            "lines": 61,
+            "tokens": 538,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/presentacion/productos.controller.ts": {
+            "lines": 88,
+            "tokens": 725,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/presentacion/filtro-errores-producto.ts": {
+            "lines": 33,
+            "tokens": 292,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 16,
+            "duplicatedTokens": 140,
+            "percentage": 48.48,
+            "percentageTokens": 47.95,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/infraestructura/reloj-sistema.ts": {
+            "lines": 7,
+            "tokens": 49,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/infraestructura/producto.entidad.ts": {
+            "lines": 35,
+            "tokens": 346,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/infraestructura/producto-repositorio.typeorm.ts": {
+            "lines": 101,
+            "tokens": 1095,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/infraestructura/negocio-del-actor.negocios.ts": {
+            "lines": 13,
+            "tokens": 113,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/dominio/producto.ts": {
+            "lines": 259,
+            "tokens": 2395,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 15,
+            "duplicatedTokens": 151,
+            "percentage": 5.79,
+            "percentageTokens": 6.3,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/dominio/precio.ts": {
+            "lines": 29,
+            "tokens": 303,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/dominio/estado-producto.ts": {
+            "lines": 8,
+            "tokens": 82,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/dominio/errores.ts": {
+            "lines": 24,
+            "tokens": 165,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/dominio/categoria-producto.ts": {
+            "lines": 24,
+            "tokens": 131,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/aplicacion/registrar-producto.ts": {
+            "lines": 53,
+            "tokens": 431,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/aplicacion/consultar-producto.ts": {
+            "lines": 36,
+            "tokens": 321,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/aplicacion/cambiar-publicacion-producto.ts": {
+            "lines": 45,
+            "tokens": 421,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/aplicacion/cambiar-estado-producto.ts": {
+            "lines": 46,
+            "tokens": 434,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/aplicacion/actualizar-producto.ts": {
+            "lines": 44,
+            "tokens": 413,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/aplicacion/acceso-producto.ts": {
+            "lines": 59,
+            "tokens": 486,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 26,
+            "duplicatedTokens": 221,
+            "percentage": 44.07,
+            "percentageTokens": 45.47,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/presentacion/negocios.controller.ts": {
+            "lines": 83,
+            "tokens": 772,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/presentacion/filtro-errores-negocio.ts": {
+            "lines": 39,
+            "tokens": 341,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 16,
+            "duplicatedTokens": 140,
+            "percentage": 41.03,
+            "percentageTokens": 41.06,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/infraestructura/reloj-sistema.ts": {
+            "lines": 7,
+            "tokens": 49,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/infraestructura/negocio.entidad.ts": {
+            "lines": 37,
+            "tokens": 397,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/infraestructura/negocio-repositorio.typeorm.ts": {
+            "lines": 87,
+            "tokens": 865,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/dominio/negocio.ts": {
+            "lines": 237,
+            "tokens": 2229,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 15,
+            "duplicatedTokens": 151,
+            "percentage": 6.33,
+            "percentageTokens": 6.77,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/dominio/estado-negocio.ts": {
+            "lines": 8,
+            "tokens": 82,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/dominio/errores.ts": {
+            "lines": 36,
+            "tokens": 229,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/aplicacion/registrar-ubicacion.ts": {
+            "lines": 43,
+            "tokens": 405,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 14,
+            "duplicatedTokens": 143,
+            "percentage": 32.56,
+            "percentageTokens": 35.31,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/aplicacion/registrar-negocio.ts": {
+            "lines": 50,
+            "tokens": 409,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/aplicacion/obtener-negocio-del-responsable.ts": {
+            "lines": 15,
+            "tokens": 102,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/aplicacion/consultar-negocio.ts": {
+            "lines": 38,
+            "tokens": 336,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/aplicacion/cambiar-estado-negocio.ts": {
+            "lines": 48,
+            "tokens": 442,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/aplicacion/actualizar-negocio.ts": {
+            "lines": 44,
+            "tokens": 411,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 14,
+            "duplicatedTokens": 143,
+            "percentage": 31.82,
+            "percentageTokens": 34.79,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/aplicacion/acceso-negocio.ts": {
+            "lines": 49,
+            "tokens": 399,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 26,
+            "duplicatedTokens": 221,
+            "percentage": 53.06,
+            "percentageTokens": 55.39,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/auditoria/infraestructura/registro-eventos-seguridad.typeorm.ts": {
+            "lines": 26,
+            "tokens": 233,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/auditoria/infraestructura/evento-seguridad.entidad.ts": {
+            "lines": 19,
+            "tokens": 188,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/usuarios.module.ts": {
+            "lines": 162,
+            "tokens": 1431,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/usuarios/index.ts": {
+            "lines": 12,
+            "tokens": 161,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/productos/productos.module.ts": {
+            "lines": 93,
+            "tokens": 781,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/negocios/negocios.module.ts": {
+            "lines": 81,
+            "tokens": 743,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/modules/auditoria/auditoria.module.ts": {
+            "lines": 12,
+            "tokens": 128,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/infraestructura/data-source.ts": {
+            "lines": 21,
+            "tokens": 192,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/infraestructura/base-datos.module.ts": {
+            "lines": 19,
+            "tokens": 150,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/config/configuracion.ts": {
+            "lines": 49,
+            "tokens": 529,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/config/configuracion.module.ts": {
+            "lines": 11,
+            "tokens": 109,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/compartido/salud.controller.ts": {
+            "lines": 23,
+            "tokens": 194,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/compartido/filtro-excepciones.ts": {
+            "lines": 46,
+            "tokens": 408,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/compartido/configurar-aplicacion.ts": {
+            "lines": 40,
+            "tokens": 333,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/main.ts": {
+            "lines": 14,
+            "tokens": 134,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "src/app.module.ts": {
+            "lines": 21,
+            "tokens": 163,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 4350,
+          "tokens": 38505,
+          "sources": 101,
+          "clones": 5,
+          "duplicatedLines": 92,
+          "duplicatedTokens": 785,
+          "percentage": 2.11,
+          "percentageTokens": 2.04,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      }
+    },
+    "total": {
+      "lines": 4350,
+      "tokens": 38505,
+      "sources": 101,
+      "clones": 5,
+      "duplicatedLines": 92,
+      "duplicatedTokens": 785,
+      "percentage": 2.11,
+      "percentageTokens": 2.04,
+      "newDuplicatedLines": 0,
+      "newClones": 0
+    }
+  },
+  "duplicates": [
+    {
+      "format": "typescript",
+      "lines": 22,
+      "fragment": ";\n\n  @IsOptional()\n  @IsString()\n  @MaxLength(5000)\n  descripcion?: string | null;\n\n  @IsOptional()\n  @IsString()\n  @MaxLength(2000)\n  categoria?: string | null;\n\n  @IsOptional()\n  @IsString()\n  @MaxLength(2000)\n  horarioAtencion?: string | null;\n\n  @IsOptional()\n  @IsString()\n  @MaxLength(2000)\n  contacto?: string | null;\n}",
+      "tokens": 130,
+      "firstFile": {
+        "name": "src\\modules\\negocios\\presentacion\\dto\\actualizar-negocio.dto.ts",
+        "start": 12,
+        "end": 33,
+        "startLoc": {
+          "line": 12,
+          "column": 25,
+          "position": 59
+        },
+        "endLoc": {
+          "line": 33,
+          "column": 2,
+          "position": 189
+        }
+      },
+      "secondFile": {
+        "name": "src\\modules\\negocios\\presentacion\\dto\\registro-negocio.dto.ts",
+        "start": 11,
+        "end": 32,
+        "startLoc": {
+          "line": 11,
+          "column": 17,
+          "position": 48
+        },
+        "endLoc": {
+          "line": 32,
+          "column": 2,
+          "position": 178
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 17,
+      "fragment": "implements ExceptionFilter {\n  catch(error: ErrorDeDominio, host: ArgumentsHost): void {\n    const estado = estadoHttp(error);\n    host\n      .switchToHttp()\n      .getResponse<Response>()\n      .status(estado)\n      .json({\n        statusCode: estado,\n        mensaje:\n          estado === HttpStatus.INTERNAL_SERVER_ERROR\n            ? 'Ocurrió un error interno. Intente de nuevo más tarde.'\n            : error.message,\n        ...(error instanceof DatosInvalidos ? { errores: error.campos } : {}),\n      });\n  }\n}",
+      "tokens": 140,
+      "firstFile": {
+        "name": "src\\modules\\negocios\\presentacion\\filtro-errores-negocio.ts",
+        "start": 23,
+        "end": 39,
+        "startLoc": {
+          "line": 23,
+          "column": 35,
+          "position": 201
+        },
+        "endLoc": {
+          "line": 39,
+          "column": 2,
+          "position": 341
+        }
+      },
+      "secondFile": {
+        "name": "src\\modules\\productos\\presentacion\\filtro-errores-producto.ts",
+        "start": 17,
+        "end": 33,
+        "startLoc": {
+          "line": 17,
+          "column": 36,
+          "position": 152
+        },
+        "endLoc": {
+          "line": 33,
+          "column": 2,
+          "position": 292
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 16,
+      "fragment": ",\n  ): string | null {\n    if (valor === undefined || valor === null) return null;\n    if (typeof valor !== 'string') {\n      errores[campo] = 'Debe ser un texto.';\n      return null;\n    }\n    const texto = valor.trim();\n    if (texto === '') return null;\n    if (texto.length > maximo) {\n      errores[campo] = `No puede superar ${maximo} caracteres.`;\n      return null;\n    }\n    return texto;\n  }\n}",
+      "tokens": 151,
+      "firstFile": {
+        "name": "src\\modules\\negocios\\dominio\\negocio.ts",
+        "start": 222,
+        "end": 237,
+        "startLoc": {
+          "line": 222,
+          "column": 36,
+          "position": 2078
+        },
+        "endLoc": {
+          "line": 237,
+          "column": 2,
+          "position": 2229
+        }
+      },
+      "secondFile": {
+        "name": "src\\modules\\productos\\dominio\\producto.ts",
+        "start": 223,
+        "end": 239,
+        "startLoc": {
+          "line": 223,
+          "column": 21,
+          "position": 1989
+        },
+        "endLoc": {
+          "line": 239,
+          "column": 10,
+          "position": 2142
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 15,
+      "fragment": ";\n  }): Promise<VistaPublicaNegocio> {\n    const ahora = this.reloj.ahora();\n    await exigirPermiso({\n      actor: await actorConNegocio(entrada.actor, this.negocios),\n      operacion: Operacion.ACTUALIZAR_NEGOCIO,\n      recurso: { negocioId: entrada.negocioId },\n      ocurridoEn: ahora,\n      auditoria: this.auditoria,\n    });\n\n    const negocio = await this.negocios.buscarPorId(entrada.negocioId);\n    if (!negocio) throw new NegocioNoEncontrado();\n\n    // Lanza DatosInvalidos sin modificar nada si algún dato no es válido.",
+      "tokens": 143,
+      "firstFile": {
+        "name": "src\\modules\\negocios\\aplicacion\\actualizar-negocio.ts",
+        "start": 23,
+        "end": 37,
+        "startLoc": {
+          "line": 23,
+          "column": 32,
+          "position": 188
+        },
+        "endLoc": {
+          "line": 37,
+          "column": 75,
+          "position": 331
+        }
+      },
+      "secondFile": {
+        "name": "src\\modules\\negocios\\aplicacion\\registrar-ubicacion.ts",
+        "start": 23,
+        "end": 37,
+        "startLoc": {
+          "line": 23,
+          "column": 23,
+          "position": 185
+        },
+        "endLoc": {
+          "line": 37,
+          "column": 87,
+          "position": 328
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 27,
+      "fragment": ";\n}\n\n/**\n * Consulta la política de acceso reutilizable (ADR-006). Si rechaza, registra ACCESO_RECHAZADO con\n * la operación y el motivo y lanza el error que corresponde: 401 sin sesión, 403 en los demás casos.\n */\nexport async function exigirPermiso(entrada: {\n  actor: Actor | undefined;\n  operacion: Operacion;\n  recurso?: Recurso;\n  ocurridoEn: Date;\n  auditoria: RegistroEventosSeguridad;\n}): Promise<void> {\n  const decision = PoliticaAcceso.permitir(entrada.actor, entrada.operacion, entrada.recurso);\n  if (decision.permitido) return;\n\n  await entrada.auditoria.registrar({\n    tipo: TipoEventoSeguridad.ACCESO_RECHAZADO,\n    usuarioId: entrada.actor?.usuarioId ?? null,\n    ocurridoEn: entrada.ocurridoEn,\n    detalle: { operacion: entrada.operacion, motivo: decision.motivo },\n  });\n  throw decision.motivo === MotivoRechazo.SIN_SESION\n    ? new SesionInvalida()\n    : new AccesoDenegado(decision.motivo);\n}",
+      "tokens": 221,
+      "firstFile": {
+        "name": "src\\modules\\negocios\\aplicacion\\acceso-negocio.ts",
+        "start": 23,
+        "end": 49,
+        "startLoc": {
+          "line": 23,
+          "column": 61,
+          "position": 178
+        },
+        "endLoc": {
+          "line": 49,
+          "column": 2,
+          "position": 399
+        }
+      },
+      "secondFile": {
+        "name": "src\\modules\\productos\\aplicacion\\acceso-producto.ts",
+        "start": 33,
+        "end": 59,
+        "startLoc": {
+          "line": 33,
+          "column": 68,
+          "position": 265
+        },
+        "endLoc": {
+          "line": 59,
+          "column": 2,
+          "position": 486
+        }
+      }
+    }
+  ]
+}

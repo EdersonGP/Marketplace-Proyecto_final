@@ -79,3 +79,4 @@ La arquitectura tendrá cuatro niveles principales:
                            │
                            ▼
                     PERSISTENCIA
+```

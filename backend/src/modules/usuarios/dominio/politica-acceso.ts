@@ -11,6 +11,11 @@ export enum Operacion {
   ACTUALIZAR_NEGOCIO = 'ACTUALIZAR_NEGOCIO',
   CAMBIAR_ESTADO_NEGOCIO = 'CAMBIAR_ESTADO_NEGOCIO',
   CONSULTAR_NEGOCIO = 'CONSULTAR_NEGOCIO',
+  REGISTRAR_PRODUCTO = 'REGISTRAR_PRODUCTO',
+  ACTUALIZAR_PRODUCTO = 'ACTUALIZAR_PRODUCTO',
+  CAMBIAR_ESTADO_PRODUCTO = 'CAMBIAR_ESTADO_PRODUCTO',
+  CAMBIAR_PUBLICACION_PRODUCTO = 'CAMBIAR_PUBLICACION_PRODUCTO',
+  CONSULTAR_PRODUCTO = 'CONSULTAR_PRODUCTO',
 }
 
 /** Recurso sobre el que se opera: a quién pertenece y, si aplica, de qué negocio es. */
@@ -78,6 +83,23 @@ export class PoliticaAcceso {
 
       case Operacion.CONSULTAR_NEGOCIO:
         return PERMITIDO;
+
+      case Operacion.REGISTRAR_PRODUCTO:
+        if (actor.rol !== Rol.NEGOCIO_VENDEDOR) return rechazo(MotivoRechazo.ROL);
+        // El producto se registra en el negocio del actor (A-10): sin negocio propio no hay dónde.
+        return actor.negocioId !== undefined ? PERMITIDO : rechazo(MotivoRechazo.PERTENENCIA);
+
+      case Operacion.ACTUALIZAR_PRODUCTO:
+      case Operacion.CAMBIAR_ESTADO_PRODUCTO:
+      case Operacion.CAMBIAR_PUBLICACION_PRODUCTO:
+      case Operacion.CONSULTAR_PRODUCTO:
+        if (actor.rol !== Rol.NEGOCIO_VENDEDOR) return rechazo(MotivoRechazo.ROL);
+        // Solo el responsable gestiona los productos de su negocio (RNF-13). El recurso indica el
+        // negocio del producto; un producto ajeno, inexistente (sin negocio) o un actor sin negocio
+        // propio se rechazan por igual (A-9).
+        return recurso.negocioId !== undefined && recurso.negocioId === actor.negocioId
+          ? PERMITIDO
+          : rechazo(MotivoRechazo.PERTENENCIA);
 
       default:
         return rechazo(MotivoRechazo.ROL);

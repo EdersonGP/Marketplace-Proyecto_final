@@ -13,7 +13,7 @@ valores por defecto razonables que se pueden cambiar sin alterar ADR-006.
 - **Decisión**: la tabla `negocios` guarda el identificador del usuario responsable. El módulo
   Negocios es el único dueño de esa relación; el módulo Usuarios no conoce los negocios.
 - **Justificación**: Principio III (un módulo no accede a los datos internos de otro) y
-  coherencia con SDD §11.2 ("gestión de la relación entre usuarios y negocios" es de Negocios).
+  coherencia con SDD §10.2 (Negocios es el dueño de la relación usuario–negocio).
   Evita que la sesión o el usuario carguen un dato de otro módulo.
 - **Alternativas**: columna `negocio_id` en `usuarios` (acopla Usuarios a Negocios); copiar el
   negocio a la sesión (obligaría a revalidar al cambiar el negocio y rompe "el rol y los datos
@@ -29,8 +29,10 @@ valores por defecto razonables que se pueden cambiar sin alterar ADR-006.
   (índice único).
 - **Alternativas**: que Usuarios invoque a Negocios al validar la sesión (dependencia circular
   entre módulos).
-- **Diferido**: exponer el negocio del actor a otros módulos (Productos, Inventario) se decide
-  cuando esos módulos lo necesiten (Principio IX); entonces se añadirá a `negocios/index.ts`.
+- **Diferido → resuelto en la funcionalidad 003**: exponer el negocio del actor a otros módulos se decidió
+  cuando Productos lo necesitó (Principio IX): `negocios/index.ts` exporta además el caso de uso de solo
+  lectura `ObtenerNegocioDelResponsable` (`specs/003-gestion-productos/research.md` §1). Inventario y Pedidos
+  lo reutilizarán cuando se implementen.
 
 ## 3. Ampliación de la política de acceso
 

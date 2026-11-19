@@ -9,6 +9,9 @@ const base = {
 
 const config: Config = {
   testTimeout: 60000,
+  // Cobertura de testabilidad (QA-04): solo el código de la aplicación, no el arranque ni los índices.
+  collectCoverageFrom: ['src/**/*.ts', '!src/main.ts', '!src/**/index.ts'],
+  coverageReporters: ['json-summary', 'text-summary'],
   projects: [
     {
       ...base,

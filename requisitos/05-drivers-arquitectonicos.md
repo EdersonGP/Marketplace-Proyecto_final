@@ -160,3 +160,4 @@ Cliente B → solicita 2 unidades
 El sistema debe impedir que ambas
 operaciones sean confirmadas si
 el stock disponible no lo permite.
+```

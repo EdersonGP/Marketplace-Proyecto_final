@@ -49,7 +49,7 @@ Se adoptan las siguientes elecciones técnicas para el backend:
 | Acceso a datos y migraciones | TypeORM con migraciones versionadas |
 | Sesión autenticada | Sesión en servidor con identificador opaco, enviado en una cookie `HttpOnly`, `Secure` y `SameSite=Lax`; el estado se almacena en la base de datos |
 | Protección de credenciales | Hash con argon2id y sal por usuario |
-| Pruebas | Jest (unitarias y de concurrencia) y supertest (integración de la API) |
+| Pruebas | Jest (unitarias, de integración y de concurrencia; cobertura con Jest Coverage) y supertest (integración de la API) |
 
 Reglas que acompañan la decisión:
 
@@ -73,6 +73,7 @@ Reglas que acompañan la decisión:
 - **Intentos de acceso**: el conteo de fallos de inicio de sesión se actualiza
   de forma atómica por correo (bloqueo de fila en PostgreSQL), de modo que las
   solicitudes simultáneas no evaden el límite.
+- **Medición de calidad**: las herramientas de medición y validación (k6, ESLint con `complexity`, jscpd, OpenAPI, Postman, OWASP ZAP) son herramientas de desarrollo y verificación, no forman parte de la arquitectura en ejecución ni del despliegue; se documentan en `docs/calidad/herramientas-y-medicion.md` y no alteran esta decisión.
 - La elección **no** fija todavía: el mecanismo de caché (ADR-005), el
   proveedor de pagos (ADR-004), el servicio de notificaciones, ni la
   tecnología del cliente web. Cada uno requerirá su propia decisión.

@@ -1,0 +1,765 @@
+{
+  "herramienta": "newman",
+  "coleccion": "Marketplace Multivendedor — Productos (API)",
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 41,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 41,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 41,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 41,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 41,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 84,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 41,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "started": 1793854666737,
+      "completed": 1793854672025
+    },
+    "failures": []
+  },
+  "solicitudes": [
+    {
+      "nombre": "GET /salud",
+      "metodo": "GET",
+      "ruta": "/salud",
+      "estado": 200,
+      "tiempoMs": 117,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        },
+        {
+          "prueba": "API y base de datos ok",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Generar datos de la corrida",
+      "metodo": "GET",
+      "ruta": "/salud",
+      "estado": 200,
+      "tiempoMs": 3,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Registrar usuario A",
+      "metodo": "POST",
+      "ruta": "/auth/registro",
+      "estado": 201,
+      "tiempoMs": 99,
+      "aserciones": [
+        {
+          "prueba": "responde 201",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Registrar usuario B",
+      "metodo": "POST",
+      "ruta": "/auth/registro",
+      "estado": 201,
+      "tiempoMs": 125,
+      "aserciones": [
+        {
+          "prueba": "responde 201",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Registrar usuario C (Cliente)",
+      "metodo": "POST",
+      "ruta": "/auth/registro",
+      "estado": 201,
+      "tiempoMs": 108,
+      "aserciones": [
+        {
+          "prueba": "responde 201",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Iniciar sesión como Administrador",
+      "metodo": "POST",
+      "ruta": "/auth/sesion",
+      "estado": 200,
+      "tiempoMs": 107,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        },
+        {
+          "prueba": "cookie de sesión establecida",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Asignar rol NEGOCIO_VENDEDOR a A",
+      "metodo": "PUT",
+      "ruta": "/usuarios/15d2bb54-ed53-42d5-b2a1-9be964608b0f/rol",
+      "estado": 200,
+      "tiempoMs": 12,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Asignar rol NEGOCIO_VENDEDOR a B",
+      "metodo": "PUT",
+      "ruta": "/usuarios/163c1fb3-2853-4b66-b06f-4c1cf18c58be/rol",
+      "estado": 200,
+      "tiempoMs": 15,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Iniciar sesión como A",
+      "metodo": "POST",
+      "ruta": "/auth/sesion",
+      "estado": 200,
+      "tiempoMs": 148,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        },
+        {
+          "prueba": "cookie de sesión establecida",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Registrar el negocio de A",
+      "metodo": "POST",
+      "ruta": "/negocios",
+      "estado": 201,
+      "tiempoMs": 11,
+      "aserciones": [
+        {
+          "prueba": "responde 201",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Iniciar sesión como B",
+      "metodo": "POST",
+      "ruta": "/auth/sesion",
+      "estado": 200,
+      "tiempoMs": 126,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        },
+        {
+          "prueba": "cookie de sesión establecida",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Registrar el negocio de B",
+      "metodo": "POST",
+      "ruta": "/negocios",
+      "estado": 201,
+      "tiempoMs": 7,
+      "aserciones": [
+        {
+          "prueba": "responde 201",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Iniciar sesión como A",
+      "metodo": "POST",
+      "ruta": "/auth/sesion",
+      "estado": 200,
+      "tiempoMs": 109,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        },
+        {
+          "prueba": "cookie de sesión establecida",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "RF-11/15/16 · POST /productos",
+      "metodo": "POST",
+      "ruta": "/productos",
+      "estado": 201,
+      "tiempoMs": 10,
+      "aserciones": [
+        {
+          "prueba": "responde 201",
+          "fallo": null
+        },
+        {
+          "prueba": "esquema de Producto",
+          "fallo": null
+        },
+        {
+          "prueba": "no expone datos del responsable",
+          "fallo": null
+        },
+        {
+          "prueba": "nace ACTIVO, no publicado y con precio decimal",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "RF-11 · POST /productos solo con nombre (sin precio)",
+      "metodo": "POST",
+      "ruta": "/productos",
+      "estado": 201,
+      "tiempoMs": 18,
+      "aserciones": [
+        {
+          "prueba": "responde 201",
+          "fallo": null
+        },
+        {
+          "prueba": "esquema de Producto",
+          "fallo": null
+        },
+        {
+          "prueba": "no expone datos del responsable",
+          "fallo": null
+        },
+        {
+          "prueba": "precio, descripción y categoría nulos",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Consulta de gestión · GET /productos/{id}",
+      "metodo": "GET",
+      "ruta": "/productos/b22a31f1-f160-4091-bed9-52bcc4e6e4f6",
+      "estado": 200,
+      "tiempoMs": 19,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        },
+        {
+          "prueba": "esquema de Producto",
+          "fallo": null
+        },
+        {
+          "prueba": "no expone datos del responsable",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "RF-12/14 · PATCH /productos/{id}",
+      "metodo": "PATCH",
+      "ruta": "/productos/b22a31f1-f160-4091-bed9-52bcc4e6e4f6",
+      "estado": 200,
+      "tiempoMs": 24,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        },
+        {
+          "prueba": "esquema de Producto",
+          "fallo": null
+        },
+        {
+          "prueba": "no expone datos del responsable",
+          "fallo": null
+        },
+        {
+          "prueba": "cambios aplicados",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "RF-13 · PUT /productos/{id}/estado DESACTIVADO",
+      "metodo": "PUT",
+      "ruta": "/productos/b22a31f1-f160-4091-bed9-52bcc4e6e4f6/estado",
+      "estado": 200,
+      "tiempoMs": 20,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        },
+        {
+          "prueba": "esquema de Producto",
+          "fallo": null
+        },
+        {
+          "prueba": "no expone datos del responsable",
+          "fallo": null
+        },
+        {
+          "prueba": "desactivado",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "RF-17 · PUT /productos/{id}/publicacion publicar (desactivado, con precio)",
+      "metodo": "PUT",
+      "ruta": "/productos/b22a31f1-f160-4091-bed9-52bcc4e6e4f6/publicacion",
+      "estado": 200,
+      "tiempoMs": 25,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        },
+        {
+          "prueba": "esquema de Producto",
+          "fallo": null
+        },
+        {
+          "prueba": "no expone datos del responsable",
+          "fallo": null
+        },
+        {
+          "prueba": "publicado y desactivado a la vez (D-1)",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "D-2 · publicar un producto sin precio → 400",
+      "metodo": "PUT",
+      "ruta": "/productos/780274a3-66b7-41de-a244-731f40359601/publicacion",
+      "estado": 400,
+      "tiempoMs": 25,
+      "aserciones": [
+        {
+          "prueba": "responde 400",
+          "fallo": null
+        },
+        {
+          "prueba": "indica que falta el precio",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "D-2 · quitar el precio a un producto publicado → 400",
+      "metodo": "PATCH",
+      "ruta": "/productos/b22a31f1-f160-4091-bed9-52bcc4e6e4f6",
+      "estado": 400,
+      "tiempoMs": 24,
+      "aserciones": [
+        {
+          "prueba": "responde 400",
+          "fallo": null
+        },
+        {
+          "prueba": "indica el precio",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "RF-17 · despublicar",
+      "metodo": "PUT",
+      "ruta": "/productos/b22a31f1-f160-4091-bed9-52bcc4e6e4f6/publicacion",
+      "estado": 200,
+      "tiempoMs": 26,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        },
+        {
+          "prueba": "esquema de Producto",
+          "fallo": null
+        },
+        {
+          "prueba": "no expone datos del responsable",
+          "fallo": null
+        },
+        {
+          "prueba": "no publicado",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Datos inválidos · categoría fuera de la lista → 400",
+      "metodo": "POST",
+      "ruta": "/productos",
+      "estado": 400,
+      "tiempoMs": 13,
+      "aserciones": [
+        {
+          "prueba": "responde 400",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Datos inválidos · precio con 3 decimales → 400",
+      "metodo": "PATCH",
+      "ruta": "/productos/b22a31f1-f160-4091-bed9-52bcc4e6e4f6",
+      "estado": 400,
+      "tiempoMs": 14,
+      "aserciones": [
+        {
+          "prueba": "responde 400",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Campo no declarado (negocioId) → 400",
+      "metodo": "POST",
+      "ruta": "/productos",
+      "estado": 400,
+      "tiempoMs": 14,
+      "aserciones": [
+        {
+          "prueba": "responde 400",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Iniciar sesión como B",
+      "metodo": "POST",
+      "ruta": "/auth/sesion",
+      "estado": 200,
+      "tiempoMs": 116,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        },
+        {
+          "prueba": "cookie de sesión establecida",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "B registra su producto",
+      "metodo": "POST",
+      "ruta": "/productos",
+      "estado": 201,
+      "tiempoMs": 8,
+      "aserciones": [
+        {
+          "prueba": "responde 201",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "B consulta el producto de A → 403",
+      "metodo": "GET",
+      "ruta": "/productos/b22a31f1-f160-4091-bed9-52bcc4e6e4f6",
+      "estado": 403,
+      "tiempoMs": 23,
+      "aserciones": [
+        {
+          "prueba": "responde 403",
+          "fallo": null
+        },
+        {
+          "prueba": "cuerpo de error claro",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "B actualiza el producto de A → 403",
+      "metodo": "PATCH",
+      "ruta": "/productos/b22a31f1-f160-4091-bed9-52bcc4e6e4f6",
+      "estado": 403,
+      "tiempoMs": 26,
+      "aserciones": [
+        {
+          "prueba": "responde 403",
+          "fallo": null
+        },
+        {
+          "prueba": "cuerpo de error claro",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "B cambia el estado del producto de A → 403",
+      "metodo": "PUT",
+      "ruta": "/productos/b22a31f1-f160-4091-bed9-52bcc4e6e4f6/estado",
+      "estado": 403,
+      "tiempoMs": 15,
+      "aserciones": [
+        {
+          "prueba": "responde 403",
+          "fallo": null
+        },
+        {
+          "prueba": "cuerpo de error claro",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "B publica el producto de A → 403",
+      "metodo": "PUT",
+      "ruta": "/productos/b22a31f1-f160-4091-bed9-52bcc4e6e4f6/publicacion",
+      "estado": 403,
+      "tiempoMs": 28,
+      "aserciones": [
+        {
+          "prueba": "responde 403",
+          "fallo": null
+        },
+        {
+          "prueba": "cuerpo de error claro",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Producto inexistente → 403 (no 404)",
+      "metodo": "GET",
+      "ruta": "/productos/00000000-0000-4000-8000-000000000000",
+      "estado": 403,
+      "tiempoMs": 20,
+      "aserciones": [
+        {
+          "prueba": "responde 403",
+          "fallo": null
+        },
+        {
+          "prueba": "cuerpo de error claro",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Identificador inválido → 403 (no 404)",
+      "metodo": "GET",
+      "ruta": "/productos/no-es-un-uuid",
+      "estado": 403,
+      "tiempoMs": 8,
+      "aserciones": [
+        {
+          "prueba": "responde 403",
+          "fallo": null
+        },
+        {
+          "prueba": "cuerpo de error claro",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Iniciar sesión como A",
+      "metodo": "POST",
+      "ruta": "/auth/sesion",
+      "estado": 200,
+      "tiempoMs": 98,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        },
+        {
+          "prueba": "cookie de sesión establecida",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "A comprueba que su producto no cambió",
+      "metodo": "GET",
+      "ruta": "/productos/b22a31f1-f160-4091-bed9-52bcc4e6e4f6",
+      "estado": 200,
+      "tiempoMs": 13,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        },
+        {
+          "prueba": "esquema de Producto",
+          "fallo": null
+        },
+        {
+          "prueba": "no expone datos del responsable",
+          "fallo": null
+        },
+        {
+          "prueba": "conserva los datos de A",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Iniciar sesión como C (Cliente)",
+      "metodo": "POST",
+      "ruta": "/auth/sesion",
+      "estado": 200,
+      "tiempoMs": 124,
+      "aserciones": [
+        {
+          "prueba": "responde 200",
+          "fallo": null
+        },
+        {
+          "prueba": "cookie de sesión establecida",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Cliente registra un producto → 403",
+      "metodo": "POST",
+      "ruta": "/productos",
+      "estado": 403,
+      "tiempoMs": 7,
+      "aserciones": [
+        {
+          "prueba": "responde 403",
+          "fallo": null
+        },
+        {
+          "prueba": "cuerpo de error claro",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Cliente consulta un producto → 403",
+      "metodo": "GET",
+      "ruta": "/productos/b22a31f1-f160-4091-bed9-52bcc4e6e4f6",
+      "estado": 403,
+      "tiempoMs": 20,
+      "aserciones": [
+        {
+          "prueba": "responde 403",
+          "fallo": null
+        },
+        {
+          "prueba": "cuerpo de error claro",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Cerrar sesión",
+      "metodo": "DELETE",
+      "ruta": "/auth/sesion",
+      "estado": 204,
+      "tiempoMs": 16,
+      "aserciones": [
+        {
+          "prueba": "responde 204",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Sin sesión · POST /productos → 401",
+      "metodo": "POST",
+      "ruta": "/productos",
+      "estado": 401,
+      "tiempoMs": 12,
+      "aserciones": [
+        {
+          "prueba": "responde 401",
+          "fallo": null
+        },
+        {
+          "prueba": "cuerpo de error claro",
+          "fallo": null
+        }
+      ]
+    },
+    {
+      "nombre": "Sin sesión · PUT /productos/{id}/publicacion → 401",
+      "metodo": "PUT",
+      "ruta": "/productos/b22a31f1-f160-4091-bed9-52bcc4e6e4f6/publicacion",
+      "estado": 401,
+      "tiempoMs": 12,
+      "aserciones": [
+        {
+          "prueba": "responde 401",
+          "fallo": null
+        },
+        {
+          "prueba": "cuerpo de error claro",
+          "fallo": null
+        }
+      ]
+    }
+  ]
+}

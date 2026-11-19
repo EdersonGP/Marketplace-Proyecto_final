@@ -3,7 +3,7 @@ import tseslint from 'typescript-eslint';
 import prettier from 'eslint-config-prettier';
 
 // Módulos del monolito (ADR-001). Al añadir un módulo nuevo, agregarlo aquí.
-const MODULOS = ['usuarios', 'auditoria', 'negocios'];
+const MODULOS = ['usuarios', 'auditoria', 'negocios', 'productos'];
 
 const LIBRERIAS_DE_INFRAESTRUCTURA = [
   { group: ['@nestjs/*', 'typeorm', 'pg', 'argon2', 'class-validator', 'class-transformer'] },

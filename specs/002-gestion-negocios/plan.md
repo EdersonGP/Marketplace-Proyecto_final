@@ -54,7 +54,7 @@ Los detalles de diseño están en [research.md](research.md).
 | VII. Flujo compra/entrega | ✅ No aplica | ✅ No aplica |
 | VIII. Pruebas | ✅ Cada criterio de aceptación de HU-05 a HU-08 mapeado a pruebas, con casos negativos de rol y pertenencia con dos negocios reales | ✅ Ver [quickstart.md](quickstart.md) |
 | IX. Incremental | ✅ Fuera de alcance: listado/búsqueda de negocios, gestión por el Administrador (RF-90, RF-91), baja de negocios, productos | ✅ Solo se amplía la política con lo que exigen los RF de esta funcionalidad |
-| X. Documentación | ✅ SDD §11.2 y ADR-006 no cambian de decisión; se verifican en las tareas finales; sin ADR nuevo porque no hay decisión arquitectónica nueva | ✅ La ampliación de la política se registra en data-model.md y en la verificación de ADR-006 |
+| X. Documentación | ✅ SDD §10.2 y ADR-006 no cambian de decisión; se verifican en las tareas finales; sin ADR nuevo porque no hay decisión arquitectónica nueva | ✅ La ampliación de la política se registra en data-model.md y en la verificación de ADR-006 |
 
 **Resultado**: sin violaciones; no se requiere Complexity Tracking.
 

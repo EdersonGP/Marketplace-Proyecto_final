@@ -1,5 +1,7 @@
 # Diagrama de componentes — Módulo de Inventario
 
+> **Estado: PLANIFICADO.** El módulo **Inventario** todavía no está implementado: este diagrama es diseño conceptual (ADR-001, SDD §10) y **no** representa código existente. El único módulo con diagrama de componentes basado en código real es [Productos](07-componentes-productos.md). Leyenda y nombres oficiales: [README.md](README.md).
+
 ## 1. Descripción
 
 El módulo de Inventario administra las existencias de productos
@@ -54,3 +56,4 @@ flowchart LR
     Movimiento --> Repo
 
     Repo --> Persistencia
+```

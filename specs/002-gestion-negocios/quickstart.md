@@ -67,4 +67,4 @@ Esta funcionalidad no incluye interfaz de usuario, por lo que los tiempos de uso
 ## Criterio de finalización
 
 - Los 23 escenarios pasan y SC-001 a SC-006 se pueden demostrar (SC-001 y SC-005 en cuanto a tiempos, de forma manual).
-- Los documentos RF-06 a RF-10, HU-05 a HU-08, SDD §11.2 y ADR-006 siguen coincidiendo con lo implementado (Principio X).
+- Los documentos RF-06 a RF-10, HU-05 a HU-08, SDD §10.2 y ADR-006 siguen coincidiendo con lo implementado (Principio X).

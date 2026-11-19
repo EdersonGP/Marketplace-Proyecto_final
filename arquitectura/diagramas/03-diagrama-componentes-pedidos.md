@@ -1,5 +1,7 @@
 # Diagrama de componentes — Módulo de Pedidos
 
+> **Estado: PLANIFICADO.** El módulo **Pedidos** todavía no está implementado: este diagrama es diseño conceptual (ADR-001, SDD §10) y **no** representa código existente. El único módulo con diagrama de componentes basado en código real es [Productos](07-componentes-productos.md). Leyenda y nombres oficiales: [README.md](README.md).
+
 ## 1. Descripción
 
 El módulo de Pedidos gestiona la creación y seguimiento de las compras
@@ -55,3 +57,4 @@ flowchart LR
     UC1 --> PagoPort
 
     Repo --> DB
+```
