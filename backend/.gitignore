@@ -1,9 +1,17 @@
+# Dependencias y compilación
 node_modules/
 dist/
+*.tsbuildinfo
 coverage/
-*.log
+
+# Variables de entorno y credenciales (solo se versiona .env.example)
 .env
 .env.*
 !.env.example
-*.tsbuildinfo
-.pgdata/
+
+# Cliente Prisma generado (se regenera con `npm run prisma:generate`)
+/src/generated/
+
+# Almacenamiento local de fotos (solo desarrollo, ALMACEN_LOCAL_DIR): nunca se versiona.
+/.almacen-local/
+/.almacen-local-aislado/

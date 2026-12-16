@@ -1,324 +1,276 @@
 <!--
-Sync Impact Report
-==================
-Version change: (plantilla sin ratificar) → 1.0.0
-Bump rationale: primera ratificación de la constitución; MAJOR inicial.
-
-Principios añadidos (todos nuevos, derivados de la documentación existente):
-  I.    Desarrollo guiado por especificaciones
-  II.   Trazabilidad extremo a extremo
-  III.  Monolito Modular (ADR-001)
-  IV.   Clean Architecture dentro de cada módulo (ADR-002)
-  V.    Consistencia del inventario (NO NEGOCIABLE) (ADR-003, ADR-005)
-  VI.   Seguridad y control de acceso (ADR-006)
-  VII.  Integridad del flujo de compra y entrega (ADR-004, ADR-007, ADR-008)
-  VIII. Pruebas verificables
-  IX.   Evolución incremental y alcance acotado
-  X.    Documentación como parte del desarrollo
-
-Secciones añadidas: Restricciones del proyecto; Flujo de desarrollo y puertas de calidad.
-Secciones eliminadas: ninguna (se reemplazaron los placeholders de la plantilla).
-
+SYNC IMPACT REPORT
+Versión: 1.1.0 → 1.1.1  [PATCH: corrección factual de la deuda arquitectónica: 6 importaciones internas ajenas, no 4]
+Versión: 1.0.0 → 1.1.0  [MINOR: secciones nuevas y ampliación material; ningún principio eliminado]
+Modificado en 1.1.0 (solo aspectos no controvertidos):
+  - VI Pagos: la "Decisión D-001" deja de ser una decisión; se sustituye por la definición de cuatro conceptos y un bloqueo
+    hasta que el equipo apruebe DEC-01/DEC-02 (no se da por aprobada la distribución simulada).
+  - IX Calidad: la prueba de integración se alinea con EQ-02/03/08 (PostgreSQL desechable) y se limita la concurrencia sobre datos reales.
+  - Agregadas: equivalencia de nombres docs↔código, deuda arquitectónica reconocida, estado de los ADR (ADR-004 reemplazado)
+    y referencia a las decisiones pendientes DEC-01..DEC-12.
+  - Ratificación: pasa a TODO(RATIFICATION_DATE) hasta que el equipo apruebe.
+Historial: 1.0.0 (2026-11-05) versión inicial.
+Principios agregados en 1.0.0: I–X. Secciones: Estado de los módulos, Flujo de desarrollo obligatorio (SDD), Alcance excluido, Governance.
 Plantillas:
-  ✅ .specify/templates/plan-template.md (Constitution Check con puertas concretas)
-  ✅ .specify/templates/tasks-template.md (pruebas no son opcionales para requisitos de la constitución)
-  ✅ .specify/templates/spec-template.md (sin cambios necesarios; ver nota en Flujo de desarrollo)
-  ⚠ .specify/templates/commands/*.md: no existe el directorio; nada que revisar.
-
+  ✅ .specify/templates/plan-template.md   — "Constitution Check" con compuertas I–X y encabezado de trazabilidad
+  ✅ .specify/templates/spec-template.md   — sección obligatoria "Trazabilidad" (HU, RF, ADR, RC/AC/DA, criterios)
+  ✅ .specify/templates/tasks-template.md  — pruebas obligatorias, fase de Análisis/Revisión, sin commits automáticos
+  ⚠ .specify/templates/checklist-template.md — sin cambios (genérica); revisar al usar /speckit-checklist
+  ⚠ .specify/workflows/speckit/workflow.yml  — ejecuta specify → plan → tasks → implement; NO incluye clarify ni analyze
+    ni compuertas de pruebas/revisión. Pendiente de decisión del equipo (ver "Flujo de desarrollo obligatorio").
 TODOs diferidos:
-  - Ninguno. RATIFICATION_DATE se fija en la fecha de adopción de este documento
-    porque no existe una constitución previa en el repositorio.
+  - TODO(RATIFICATION_DATE): fecha de aprobación por el equipo.
+  - TODO(DEC-01/DEC-02): modelo de distribución y de vinculación de cuentas de Mercado Pago; requiere ADR antes de especificar `payments`.
+  - TODO(DEC-04): marcar los ADR-001, 002, 003 y 005 como "Aceptada" cuando el equipo lo confirme.
+  - TODO(DEC-08): el workflow `.specify/workflows/speckit/workflow.yml` no incluye las 8 etapas; hay un borrador en el documento de revisión.
 -->
-# Constitución del Marketplace Multivendedor
 
-Proyecto académico de Arquitectura de Software. Esta constitución se deriva de
-la documentación existente (propuesta, requisitos, historias de usuario,
-estilo y enfoque arquitectónico, ADR-001 a ADR-008 y SDD). No introduce
-tecnologías, módulos, actores ni reglas de negocio que esa documentación no
-respalde.
+# Constitución del Proyecto: Plataforma Integral Multivendedor para la Gestión Comercial y Operativa de un Mercado de Abastos
+
+Esta constitución rige todo el ciclo de desarrollo mediante Spec-Driven Development (SDD) con GitHub Spec Kit.
+Resume y hace exigibles las decisiones ya documentadas en `docs/` (restricciones RC, atributos de calidad AC,
+drivers DA y ADR-001 a ADR-005). **No sustituye ni reescribe esos documentos**: ante cualquier conflicto prevalece
+`docs/` y la diferencia se resuelve según la sección Governance.
 
 ## Principios fundamentales
 
-### I. Desarrollo guiado por especificaciones
+### I. Monolito modular (NON-NEGOTIABLE)
 
-Toda funcionalidad MUST partir de una especificación escrita antes de
-implementarse. El orden es: requisito (RF/RNF) → historia de usuario (HU) con
-criterios de aceptación → especificación de la funcionalidad → plan → tareas →
-código.
+El backend es **una única aplicación NestJS desplegable**, dividida en módulos por dominio (ADR-001; RC11, RC12; DA14).
 
-- Ningún código MUST escribirse sin una especificación que lo respalde.
-- Si la documentación no define un aspecto, MUST resolverse (clarificación y
-  actualización del documento correspondiente) antes de implementarlo. Los
-  aspectos listados en `requisitos/03-requisitos-funcionales.md` §3.15
-  (reservas, estados de pedido y subpedido, cancelación, asignación de
-  repartidores, entrega por pedido o por subpedido, confirmación de recojo,
-  eventos de notificación, alcance de administración) MUST definirse antes de
-  implementar los requisitos que dependen de ellos (RF-53, RF-69, RF-74,
-  RF-75, RF-76 y los RF-84 a RF-88).
-- La implementación MUST NOT contradecir los ADR aceptados. Un cambio de
-  decisión se hace mediante un ADR nuevo o enmendado, nunca en el código.
+- MUST NOT introducirse microservicios, colas externas ni bases de datos por módulo sin un ADR que reemplace al ADR-001.
+- Los módulos MUST comunicarse solo mediante contratos públicos (casos de uso exportados o puertos); MUST NOT importar
+  archivos internos de otro módulo (`domain/`, `infrastructure/`, controladores) ni formar dependencias circulares.
+- Los módulos previstos son los listados en ADR-001; un módulo nuevo MUST registrarse en `app.module.ts` y en la tabla
+  "Estado de los módulos" de esta constitución.
+- El frontend es un contenedor separado que consume la API REST (RC06); no forma parte de los anillos del backend.
+- Las operaciones críticas entre módulos MUST ser transaccionales sobre la misma base de datos (AC08).
 
-*Justificación*: el proyecto ya cuenta con requisitos, historias y decisiones
-aprobadas; el código es el último eslabón de esa cadena, no su origen.
+*Verificación:* el plan nombra el módulo propietario y los contratos con otros módulos; la revisión busca importaciones
+cruzadas.
 
-### II. Trazabilidad extremo a extremo
+### II. Clean Architecture por módulo (NON-NEGOTIABLE)
 
-Todo artefacto MUST poder rastrearse a lo largo de la cadena documentada en el
-SDD (§6 y §18): requisitos → atributos de calidad → drivers (DA-01 a DA-08) →
-decisiones (ADR) → módulos y componentes → código y pruebas.
+Cada módulo de negocio se organiza en `domain/`, `application/`, `infrastructure/` y `entry-adapters/` (ADR-002;
+diseño interno de módulos).
 
-- Cada especificación, plan y tarea MUST citar los identificadores que
-  satisface (RF-xx, RNF-xx, HU-xx, DA-xx, ADR-xxx).
-- Cada commit o pull request que implemente comportamiento MUST referenciar al
-  menos un RF o HU.
-- El sistema MUST registrar las operaciones relevantes sobre pedidos, pagos,
-  inventario y entregas, con el usuario responsable y la fecha y hora
-  (RF-97 a RF-99), y MUST permitir relacionar pedido, pago, actualización de
-  inventario, movimiento de inventario y entrega de una misma compra (RF-100).
+- `domain/` y `application/` MUST NOT importar NestJS, Prisma, Supabase, `pg`, `jose`, SDK de pasarelas ni el cliente generado.
+- Los casos de uso MUST recibir sus dependencias como puertos (interfaces) por constructor; los repositorios y
+  adaptadores concretos viven en `infrastructure/`.
+- Los controladores (`entry-adapters/`) MUST limitarse a traducir HTTP ↔ casos de uso: sin reglas de negocio ni consultas.
+- La composición de dependencias MUST hacerse en el `*.module.ts` del módulo.
+- Las reglas de negocio y de **autorización por rol y por propiedad** MUST residir en dominio o casos de uso.
+- Los errores de negocio MUST ser errores de dominio independientes de HTTP; un filtro único los traduce a respuestas.
 
-*Justificación*: la trazabilidad es un driver (DA-07) y el propio SDD se
-define como el documento que la mantiene.
+### III. Frontend: Next.js, React y TypeScript
 
-### III. Monolito Modular (ADR-001)
+- La interfaz MUST usar Next.js 16 (App Router), React y TypeScript estricto, con Tailwind CSS (RC01–RC03; DA13).
+- El frontend MUST consumir únicamente la API REST `/api/v1`; MUST NOT acceder directamente a la base de datos ni a
+  Storage con credenciales privilegiadas.
+- La interfaz es responsive (AC09, AC10); la preparación como PWA (RC01) se planifica en su propia especificación.
+- Ocultar opciones en la interfaz según el rol es solo experiencia de usuario (RF04); **nunca** es un control de seguridad.
+- Los importes se muestran como texto exacto entregado por la API; MUST NOT calcularse totales monetarios con `number` flotante.
+- Solo variables `NEXT_PUBLIC_*` con valores públicos pueden llegar al navegador.
 
-El sistema MUST ser una aplicación integrada organizada en módulos con
-responsabilidades definidas. Los módulos son los documentados: Usuarios y
-autenticación, Negocios, Productos y catálogo, Inventario, Carrito, Pedidos,
-Pagos, Recojo, Delivery, Notificaciones, Administración y Auditoría.
+### IV. Persistencia: Prisma y PostgreSQL (Supabase)
 
-- Un módulo MUST NOT acceder a los datos internos de otro; la interacción se
-  hace mediante interfaces y casos de uso.
-- Las dependencias entre módulos MUST ser las mínimas necesarias (bajo
-  acoplamiento, alta cohesión).
-- La división en servicios o infraestructura distribuida MUST NOT introducirse
-  sin un ADR que la justifique; la evolución de un módulo hacia mayor
-  independencia solo procede cuando una necesidad de escala lo requiera.
-- Agregar o eliminar un módulo MUST reflejarse en ADR-001, el SDD y los
-  diagramas.
+- Todo acceso a datos MUST pasar por repositorios de `infrastructure/` que usan Prisma 7 con `@prisma/adapter-pg` (RC07, RC08; DA06).
+- Los cambios de esquema MUST hacerse mediante migraciones versionadas, **aditivas y revisadas antes de aplicarse**;
+  MUST NOT ejecutarse migraciones destructivas, `migrate reset` ni `db push` contra la base compartida.
+- Toda tabla nueva MUST tener RLS habilitado sin políticas públicas (el backend usa el rol `postgres`) y las
+  restricciones `CHECK`, claves foráneas (`RESTRICT` por defecto) e índices que sus reglas requieran.
+- Los importes MUST almacenarse como `NUMERIC` exacto y operarse en céntimos enteros; MUST NOT usarse `float`/`double`.
+- Un recurso con historia (productos, pedidos, pagos) MUST desactivarse, no eliminarse.
+- Las pruebas de base de datos MUST ejecutarse solo contra la base de desarrollo y MUST revertir o eliminar los datos que crean.
 
-*Justificación*: reduce la complejidad operativa inicial y permite coordinar de
-forma centralizada operaciones que exigen consistencia, como inventario y
-pedidos.
+### V. Autenticación y autorización
 
-### IV. Clean Architecture dentro de cada módulo (ADR-002)
+- La **autenticación** es de Supabase Auth; el backend MUST verificar cada JWT (firma, emisor, audiencia, expiración).
+- Los **roles y permisos** MUST leerse siempre de PostgreSQL (`usuarios`); MUST NOT tomarse del token, de cabeceras, del
+  cuerpo de la solicitud ni del frontend.
+- Las rutas MUST ser privadas por defecto; las públicas se marcan explícitamente (`@Public()`) y se justifican en la especificación.
+- El autorregistro MUST crear únicamente `CLIENTE`. Ninguna ruta permite a un usuario cambiar su propio rol; el primer
+  administrador se promueve mediante el script de administración con acceso a la base.
+- Toda operación nueva MUST declarar en su especificación qué roles pueden ejecutarla y MUST tener pruebas de denegación (401/403).
 
-Cada módulo MUST organizarse en cuatro capas: Presentación, Aplicación,
-Dominio e Infraestructura.
+### VI. Pagos: pago único con Mercado Pago Sandbox (ADR-005)
 
-- Las dependencias MUST apuntar hacia adentro: Presentación → Aplicación →
-  Dominio; la Infraestructura implementa interfaces definidas por las capas
-  internas.
-- El Dominio MUST NOT depender de frameworks, bases de datos, caché, mecanismos
-  de autenticación ni proveedores externos.
-- La Presentación MUST NOT contener reglas de negocio.
-- La Aplicación contiene los casos de uso y define los puertos que necesita de
-  la infraestructura.
-- Todo servicio externo (pagos, notificaciones), la persistencia y la caché
-  MUST consumirse mediante una interfaz interna con su implementación en
-  Infraestructura.
+- El cliente MUST pagar **una sola vez por pedido**; el importe es la suma de los subtotales por puesto (RC13; RF32, RF47).
+- Solo se usa el **entorno Sandbox** de Mercado Pago. MUST NOT usarse credenciales productivas ni realizarse cobros reales
+  hasta que exista una decisión posterior documentada (ADR-005 §6).
+- El estado de un pago MUST determinarse únicamente por el Webhook **con firma verificada** y la **consulta a la API** de
+  la pasarela; MUST NOT confiar en el contenido de la notificación ni en la redirección del cliente (RF48).
+- El procesamiento MUST ser **idempotente** (RF49), con registro de cada notificación (AC06) y conciliación periódica (RF50).
+- Ningún usuario valida pagos manualmente (RF34). Los productos de un puesto MUST NOT pasar a preparación sin pago `APROBADO` (RF35).
+- Ningún módulo salvo `payments` depende del SDK o la API de Mercado Pago: se accede mediante `PasarelaPagoPort` y adaptadores.
+- **Cuatro conceptos que MUST NOT confundirse.** Toda especificación, plan y prueba del módulo `payments` MUST declarar
+  cuál de ellos trata y usar estos términos con este significado:
+  1. *Pago único del cliente*: un cobro por pedido (suma de subtotales) mediante Mercado Pago Checkout Sandbox (RC13).
+  2. *Vinculación de cuentas de comerciantes*: autorización de la cuenta de Mercado Pago de cada comerciante (RC14, RF52, HU27).
+  3. *Distribución financiera real*: movimiento real de dinero hacia las cuentas de los comerciantes (Split o liquidación posterior; ADR-005 §4, respaldo).
+  4. *Distribución contable simulada*: registro interno por puesto de subtotal, comisión e importe neto, sin movimiento de dinero (propuesta, no aprobada).
+- **Bloqueo:** el modelo de distribución y de vinculación (conceptos 2 a 4) está **pendiente de aprobación del equipo**
+  (DEC-01 y DEC-02 en `docs/06-gobernanza-sdd/01-revision-de-consistencia.md`). Hasta que se aprueben y se documenten en un ADR, la
+  especificación de `payments` MUST NOT darlos por resueltos ni iniciarse más allá de la Aclaración. Si se aprueba una
+  distribución simulada, sus registros MUST rotularse `simulado` en datos e interfaz y MUST NOT presentarse como liquidación real.
+- No se almacenan datos de tarjeta; los tokens de comerciantes, si llegaran a guardarse, MUST cifrarse (AC04).
 
-*Justificación*: sostiene la mantenibilidad (DA-06) y permite probar reglas de
-negocio y casos de uso sin base de datos ni servicios externos.
+### VII. Inventario: reservas atómicas y concurrencia (ADR-003)
 
-### V. Consistencia del inventario (NO NEGOCIABLE) (ADR-003, ADR-005)
+- El inventario se administra por producto y puesto, distinguiendo stock físico, reservado y disponible (RF14).
+- Toda reserva MUST ser una **operación atómica y condicional en PostgreSQL** dentro de una transacción corta
+  (p. ej. `UPDATE … WHERE stock_fisico - stock_reservado >= :cantidad`); MUST NOT confirmarse más stock del disponible (RF15).
+- La validación en el frontend o en memoria del proceso MUST NOT considerarse un control de consistencia.
+- Crear pedidos y reservar MUST ser idempotente ante reintentos (identificador único de operación).
+- La liberación de reservas MUST ser idempotente, y la expiración y el Webhook sobre un mismo pedido MUST serializarse (ADR-003 §6.5).
+- Los tiempos de reserva son configurables (RF45), no constantes en código.
+- Todo cambio de inventario MUST tener pruebas de concurrencia (dos clientes sobre el último stock, fallo a mitad de transacción, reintento).
 
-El sistema MUST NOT permitir sobreventa. Es la preocupación arquitectónica de
-mayor prioridad junto con la seguridad (DA-05).
+### VIII. Seguridad y protección entre comerciantes
 
-- Toda confirmación de compra MUST validar la disponibilidad en el momento de
-  confirmar (RF-29, RNF-16); una validación en la interfaz no es suficiente.
-- Las operaciones concurrentes sobre el mismo inventario MUST controlarse de
-  modo que no se confirmen más unidades de las disponibles (RF-30, RNF-15).
-- La validación, la reducción de stock y el registro del movimiento MUST
-  ejecutarse como una unidad transaccional: se aplica completa o no se aplica
-  (RNF-17).
-- Todo cambio de stock MUST generar un movimiento de inventario relacionado con
-  la operación que lo originó (RF-27, RNF-18).
-- Las reglas de consistencia pertenecen al Dominio; la Infraestructura solo
-  implementa el mecanismo de persistencia.
-- El stock usado para validar o actualizar una compra MUST leerse siempre de la
-  fuente principal de datos, nunca de la caché. El stock mostrado en el
-  catálogo es referencial.
-- Un negocio MUST solo modificar su propio inventario.
+- **Secretos fuera de Git:** `.env` y credenciales MUST NOT versionarse; `.env.example` contiene solo marcadores. La clave de
+  servicio de Supabase y los secretos de Mercado Pago MUST existir solo en el backend y MUST NOT aparecer en logs,
+  mensajes de error, respuestas ni el navegador.
+- **Autorización en el backend** (AC04): cada operación se autoriza en el caso de uso, no solo en la interfaz.
+- **Aislamiento entre comerciantes** (AC12): un comerciante MUST poder leer y modificar únicamente recursos de sus propios
+  puestos. Toda funcionalidad que opere sobre recursos de un puesto MUST incluir pruebas de acceso cruzado (comerciante B
+  sobre recursos de A) y de rol no autorizado.
+- Las entradas MUST validarse en dominio/aplicación (formato, rangos, longitudes); las cargas de archivos se validan por
+  su contenido real, tamaño y tipo.
+- Los errores de integraciones externas se traducen a respuestas controladas sin filtrar detalles internos (DA11).
+- Las operaciones críticas MUST registrarse para auditoría (RF42; AC06) cuando exista el módulo Auditoría; hasta entonces
+  la especificación MUST declarar qué operaciones quedan sin auditar.
 
-*Justificación*: el inventario determina qué puede venderse; un stock incorrecto
-genera pedidos incumplibles.
+### IX. Calidad: pruebas y verificación
 
-### VI. Seguridad y control de acceso (ADR-006)
+Ninguna funcionalidad se considera terminada sin evidencia ejecutada de:
 
-La seguridad es un driver de prioridad muy alta (DA-03).
+1. **Pruebas unitarias** de dominio y casos de uso (sin red ni base de datos).
+2. **Pruebas HTTP** con la aplicación completa, repositorios en memoria y verificador de tokens simulado
+   (incluye autenticación, autorización y validación).
+3. **Pruebas de integración/persistencia** contra PostgreSQL para restricciones del modelo y repositorios. Los escenarios
+   EQ-02, EQ-03 y EQ-08 proponen PostgreSQL desechable (Testcontainers); mientras no exista se usa la base de desarrollo,
+   con datos etiquetados que se eliminan al terminar y **sin** pruebas de concurrencia que bloqueen datos reales. Las
+   pruebas de concurrencia de Inventario MUST esperar a contar con una base desechable (decisión DEC-07).
+4. **Compilación** (`npm run build` en backend y frontend) y **lint** sin errores; `prisma validate` si cambia el esquema.
 
-- Todo acceso a funcionalidades protegidas MUST requerir un usuario autenticado
-  (RNF-10).
-- Cada usuario MUST tener un rol de entre los cuatro definidos: Cliente,
-  Negocio/Vendedor, Repartidor o Administrador (RF-04). No se crean otros roles
-  sin enmendar la documentación.
-- Cada caso de uso MUST verificar rol y pertenencia del recurso en la capa de
-  Aplicación, no solo en la interfaz. Toda solicitud que no cumpla las
-  condiciones MUST rechazarse.
-- Un negocio MUST NOT acceder ni modificar información de otro negocio (RNF-13);
-  un cliente MUST NOT acceder al carrito ni a los pedidos de otro cliente
-  (RF-39); un repartidor MUST acceder solo a las entregas que le fueron
-  asignadas (RF-79); solo el Administrador accede a las funciones de
-  administración (RF-96).
-- La información sensible de compras y pagos MUST protegerse frente a accesos
-  no autorizados (RF-64, RNF-14) y las comunicaciones MUST protegerse
-  (RNF-12).
-- Los mecanismos técnicos de autenticación y el almacenamiento de credenciales
-  MUST quedar aislados en Infraestructura.
+- Las pruebas se escriben **antes o junto con** la implementación; los criterios de aceptación de la especificación MUST
+  corresponder a pruebas concretas.
+- MUST NOT informarse como superado lo que no se ejecutó; se informan resultados reales y lo que quedó sin probar.
+- Las pruebas propuestas en ADR-003 §10 y ADR-005 §11 son el mínimo obligatorio de sus módulos.
+- Los atributos de calidad prioritarios (seguridad, integridad, concurrencia, rendimiento) MUST tener un escenario
+  verificable en la especificación (AC01–AC12).
 
-*Justificación*: la plataforma reúne actores con permisos distintos y varios
-negocios que comparten datos y servicios.
+### X. Trazabilidad
 
-### VII. Integridad del flujo de compra y entrega (ADR-004, ADR-007, ADR-008)
+- Toda especificación MUST incluir la sección **Trazabilidad** con: historias de usuario (HU), requisitos funcionales (RF),
+  ADR, restricciones/atributos/drivers (RC, AC, DA) y los **criterios de aceptación** que los verifican.
+- Los identificadores citados MUST existir en `docs/01-analisis-de-sistema/`. Los requisitos **no se reescriben**: si la
+  documentación es ambigua, está incompleta o contradice el código, la especificación lo registra como *Aclaración* o
+  *Decisión de especificación* con su justificación, y propone la enmienda a `docs/` por separado.
+- Todo plan, tarea y prueba MUST poder rastrearse hasta un RF/HU; el análisis (`/speckit-analyze`) verifica la cobertura.
+- Lo implementado queda documentado en `docs/05-implementacion/`; los README solo describen lo implementado y verificable.
 
-El flujo documentado es Carrito → Pedido general → Subpedidos → Pago →
-Recojo o Delivery → Entrega, y MUST respetarse.
+## Estado de los módulos
 
-- El pedido general MUST dividirse en subpedidos, uno por negocio, y cada
-  subpedido MUST contener solo productos de ese negocio (RF-43, RF-44). Un
-  negocio MUST gestionar únicamente sus subpedidos (RF-49).
-- La disponibilidad MUST validarse por cada subpedido antes de confirmar el
-  pedido (RF-45). Si no hay disponibilidad suficiente o el pago no se aprueba,
-  el pedido MUST NOT continuar, y la disponibilidad comprometida MUST tratarse
-  de forma coherente con ADR-003.
-- Los pagos MUST integrarse mediante una interfaz interna y un adaptador de
-  Infraestructura; el dominio y la aplicación MUST NOT conocer al proveedor.
-  Los resultados se representan con estados internos (aprobado, rechazado,
-  pendiente, error de comunicación, cancelado). Un error de comunicación MUST
-  NOT considerarse aprobado (RF-59), y las confirmaciones posteriores MUST
-  actualizar el pago y el pedido (RF-62).
-- Un pedido con pago no aprobado MUST NOT avanzar hacia recojo ni entrega
-  (RF-70, ADR-008).
-- Una entrega MUST tener un repartidor asignado antes de ejecutarse (RF-77) y
-  conservar su relación con el pedido y los subpedidos (RF-75). Delivery no
-  gestiona pagos ni modifica las reglas de inventario.
-- La caché MUST ser selectiva y auxiliar (ADR-005): solo catálogo, productos y
-  datos públicos de negocios; MUST NOT usarse para stock en compras ni para el
-  estado de pagos, pedidos o entregas en proceso; su falla MUST NOT impedir el
-  funcionamiento del sistema.
-- Un fallo en el envío de una notificación MUST NOT impedir completar la
-  operación que la originó (RF-89).
+Fuente: código y pruebas del repositorio al 2026-11-05. Un módulo cambia de estado solo con evidencia (código, pruebas, documento).
 
-*Justificación*: son las reglas de negocio de las decisiones aceptadas que más
-se prestan a interpretaciones incorrectas durante la implementación.
+### Implementados (con código, pruebas y `docs/05-implementacion/`)
 
-### VIII. Pruebas verificables
+| Módulo | Cubre | Notas |
+|---|---|---|
+| `auth` | RF02, RF03; HU20 (parcial) | Supabase Auth + JWT; guard global |
+| `users` | RF01, RF03, RF05 (parcial); HU21 | Rol único por usuario (enum); sin tabla de permisos |
+| `merchants` | RF06, RF07; HU22 | Comerciantes y puestos. No incluye tiendas virtuales (RF08) |
+| `products` | RF09–RF11; HU12, HU13 | Categorías gestionadas por el administrador; imágenes con Supabase Storage (verificación real pendiente de credenciales) |
+| `catalog` | RF16–RF19 (parcial); HU01–HU03 | RF19 sin disponibilidad: depende de Inventario |
+| `inventory` | RF12–RF15; HU14, HU15 (backend) | `specs/001-inventario`. Sin pantalla; reserva expuesta como API interna (no hay `orders`). Expiración y aprobación tardía (ADR-003 §6.5) pendientes de `payments` y Configuración |
+| Interfaz | RF04 | Catálogo, cuenta, panel del comerciante y administración |
 
-Todo comportamiento especificado MUST poder verificarse con pruebas.
+### Pendientes (módulo vacío o inexistente)
 
-- Cada criterio de aceptación de una historia de usuario MUST tener al menos
-  una prueba que lo verifique, identificada con el HU y RF que cubre.
-- Las reglas de dominio y los casos de uso MUST poder probarse sin base de
-  datos ni servicios externos; los servicios externos MUST sustituirse por sus
-  interfaces en las pruebas (ADR-002, ADR-004).
-- Las reglas de consistencia del inventario MUST contar con una prueba de
-  concurrencia basada en el escenario documentado: stock 2, dos clientes
-  solicitan 2 unidades; solo una compra se confirma y la otra se rechaza.
-- Las reglas de autorización MUST probarse en los casos negativos: rol
-  incorrecto y recurso de otro negocio o cliente.
-- Los resultados de pago no exitosos (rechazado, pendiente, error de
-  comunicación, cancelado, confirmación posterior) MUST contar con pruebas.
-- Una funcionalidad no se considera terminada hasta que sus pruebas pasen.
+| Módulo | Requisitos | Observación |
+|---|---|---|
+| `cart` | RF20–RF24; HU04–HU06 | Vacío |
+| `orders` | RF26–RF31, RF36–RF39, RF46; HU07, HU09, HU10, HU16, HU18, HU19 | Vacío |
+| `payments` | RF32–RF35, RF47–RF55; HU08, HU17, HU27–HU29 | Vacío. ADR-005 y Decisión D-001 |
+| Configuración operativa | RF45; HU24 | No existe; **prerrequisito** de Inventario y Pagos (tiempos de reserva y expiración) |
+| Tiendas virtuales | RF08, RF52; HU11 | No existe |
+| Trabajadores de puesto | HU20 | El rol existe sin atribuciones ni modelo de asignación por puesto |
+| Incidencias, Notificaciones, Auditoría, Reportes | RF40, RF41, RF42, RF43–RF44; HU23, HU25, HU26 | No existen |
 
-*Justificación*: los atributos de calidad críticos (consistencia, seguridad)
-solo son demostrables con pruebas; la arquitectura está diseñada para
-facilitarlas.
+**Regla de regularización:** los módulos implementados no tienen especificación de Spec Kit. Antes de **modificar** uno de
+ellos se crea una especificación de regularización que cite lo ya documentado en `docs/05-implementacion/` y el código
+existente; los módulos pendientes siguen el flujo completo desde cero.
 
-### IX. Evolución incremental y alcance acotado
+### Equivalencia entre los nombres de `docs/` y del código
 
-El sistema MUST construirse por incrementos pequeños, cada uno entregable y
-verificable de forma independiente.
+`docs/` nombra las carpetas en español (`src/modules/usuarios/`); el código usa inglés. Hasta que el equipo decida
+otra cosa (DEC-06) se conserva la convención del código y esta equivalencia es la referencia de trazabilidad:
 
-- Cada incremento MUST corresponder a una o más historias de usuario completas
-  y priorizadas.
-- El alcance MUST limitarse a lo definido en `docs/propuesta/01-descripcion-y-alcance.md`.
-  Lo declarado fuera del alcance inicial (sistema contable, facturación
-  electrónica avanzada, múltiples empresas de transporte, recomendaciones con
-  IA, fidelización, expansión internacional, aplicaciones móviles nativas por
-  actor) MUST NOT implementarse sin ampliar primero el alcance en la
-  documentación.
-- La complejidad adicional (nuevas abstracciones, tecnologías, procesamiento
-  asíncrono, división de módulos) MUST justificarse con un driver o requisito
-  concreto.
-- Las decisiones tecnológicas concretas que los ADR dejan abiertas (proveedor de
-  pagos, mecanismo de caché y tiempos de validez, base de datos, mecanismo de
-  autenticación, estados concretos) MUST decidirse y documentarse al momento de
-  implementar, sin alterar las decisiones conceptuales aceptadas.
+| Documentación (C4 nivel 3) | Código | Documentación | Código |
+|---|---|---|---|
+| `usuarios` (Autenticación y usuarios) | `users` + `auth` | `inventario` | `inventory` |
+| `comerciantes` | `merchants` | `carrito` | `cart` |
+| `productos` | `products` | `pedidos` | `orders` |
+| `catalogo` | `catalog` | `pagos` | `payments` |
+| `configuracion`, `incidencias`, `notificaciones`, `auditoria`, `reportes` | aún sin crear | `shared/http` | `shared/http` |
 
-*Justificación*: el proyecto se desarrolla de forma progresiva y debe poder
-demostrarse funcionalmente.
+### Deuda arquitectónica reconocida (no autoriza nuevas violaciones)
 
-### X. Documentación como parte del desarrollo
+Existen incumplimientos del principio I detectados el 2026-11-05 (detalle en la matriz C-05 a C-07 del documento de
+revisión): `catalog` lee tablas de `products` y `merchants`; `auth` importa internos de `users` (cuatro archivos, incluido un
+controlador); `merchants` importa un caso de uso interno de `users`; `products` importa un caso de uso interno de `merchants`
+(seis importaciones de archivos internos ajenos en total); ningún módulo expone un `index.ts` público. **Ninguna especificación
+nueva MUST añadir importaciones cruzadas ni lecturas de tablas ajenas.** La remediación se planifica en la especificación de
+regularización del módulo afectado, no como refactorización aislada.
 
-La documentación es un entregable del mismo nivel que el código.
+## Alcance excluido de la primera versión
 
-- Un cambio que afecte requisitos, historias, arquitectura o decisiones MUST
-  actualizar el documento correspondiente en el mismo cambio (RF, HU, ADR, SDD,
-  diagramas).
-- Toda decisión arquitectónica nueva o modificada MUST registrarse como ADR con
-  estado, contexto, problema, decisión, drivers, justificación, consecuencias,
-  relación con otros ADR y trazabilidad, siguiendo el formato de los ADR
-  existentes.
-- Los documentos MUST permanecer consistentes entre sí; una inconsistencia
-  detectada MUST corregirse o registrarse como pendiente de definición, nunca
-  resolverse de forma silenciosa en el código.
-- Los commits MUST describir el cambio de forma que permita reconstruir su
-  motivo (el repositorio usa el prefijo `docs:` para cambios de documentación).
+Sin app móvil nativa (RC15), SUNAT (RC16), delivery (RC17), hardware especializado (RC18) ni verificación RENIEC (RC19).
+Una especificación MUST NOT incluirlos sin enmienda previa de `docs/`.
 
-*Justificación*: el SDD es el documento de referencia de la arquitectura y solo
-sirve si refleja el estado real del sistema.
+## Flujo de desarrollo obligatorio (SDD)
 
-## Restricciones del proyecto
+Todo módulo y toda funcionalidad nueva sigue **en este orden**, sin omitir etapas:
 
-- **Arquitectura**: Monolito Modular + Clean Architecture; modelo de pedido
-  general con subpedidos por negocio; pagos y notificaciones mediante servicios
-  externos detrás de interfaces; caché selectiva; persistencia centralizada.
-- **Actores**: Cliente, Negocio/Vendedor, Repartidor, Administrador.
-- **Atributos de calidad**: rendimiento, escalabilidad, disponibilidad,
-  seguridad, consistencia, mantenibilidad, trazabilidad y usabilidad
-  (DA-01 a DA-08). Ante conflicto, prevalecen la seguridad (DA-03), la
-  consistencia del inventario (DA-05) y la mantenibilidad (DA-06), que son los
-  drivers de prioridad "muy alta".
-- **Disponibilidad**: los componentes MUST manejar errores de forma controlada
-  y un fallo localizado MUST NOT interrumpir innecesariamente funcionalidades
-  que puedan seguir operativas (RNF-08).
-- **Terminología**: "SDD" en `docs/SDD/SDD.md` significa *Software Design
-  Description*; el desarrollo guiado por especificaciones de esta constitución
-  se realiza con los artefactos de `specs/` (spec, plan, tareas).
+| # | Etapa | Herramienta | Producto y condición de salida |
+|---|---|---|---|
+| 1 | Especificación | `/speckit-specify` | `spec.md` con Trazabilidad completa y criterios de aceptación medibles; sin detalles de implementación |
+| 2 | Aclaración | `/speckit-clarify` | Cero marcadores `NEEDS CLARIFICATION` pendientes; decisiones registradas |
+| 3 | Plan | `/speckit-plan` | `plan.md`, `data-model.md`, `contracts/`; **Constitution Check** aprobado |
+| 4 | Tareas | `/speckit-tasks` | `tasks.md` por historia, con tareas de prueba y rutas exactas |
+| 5 | Análisis | `/speckit-analyze` | Sin incoherencias entre spec, plan y tareas; sin conflictos con la constitución |
+| 6 | Implementación | `/speckit-implement` | Código por capas según el plan; tareas marcadas |
+| 7 | Pruebas | `npm test`, `npm run test:e2e`, `npm run test:db`, `build`, `lint` | Resultados reales de los cuatro tipos de verificación del principio IX |
+| 8 | Revisión | Revisión por pares o `/code-review` | Checklist de la sección Governance; informe de lo implementado, lo verificado y lo pendiente |
 
-## Flujo de desarrollo y puertas de calidad
+- Cada etapa requiere la aprobación del equipo antes de pasar a la siguiente, salvo la 6→7, que es continua.
+- Un cambio de alcance durante la implementación MUST volver a la etapa 1 o 2 y actualizar la especificación.
+- **Acciones que requieren orden explícita del equipo en cada ocasión:** ejecutar migraciones sobre la base compartida,
+  `git commit`, `git push`, merge y cualquier operación con credenciales reales. El flujo automatizado MUST NOT realizarlas por sí mismo.
+- Orden recomendado de módulos pendientes (por dependencias): Configuración operativa → Inventario → Carrito → Pedidos → Pagos.
 
-1. **Especificar**: la especificación de una funcionalidad MUST citar las HU y
-   RF que cubre y no contradecir los ADR.
-2. **Planificar**: el plan MUST superar la verificación de constitución
-   (Constitution Check) descrita en `.specify/templates/plan-template.md`.
-3. **Tareas**: las tareas MUST agruparse por historia de usuario e incluir las
-   pruebas exigidas por el Principio VIII.
-4. **Implementar**: respetar capas y módulos; el código MUST respetar la
-   dirección de dependencias del Principio IV.
-5. **Revisar**: toda revisión MUST verificar el cumplimiento de esta
-   constitución y la trazabilidad a RF/HU/ADR.
-6. **Documentar**: actualizar documentos afectados antes de dar por cerrada la
-   funcionalidad.
+## Governance
 
-## Gobernanza
+- **Jerarquía:** esta constitución prevalece sobre prácticas y plantillas locales; `docs/` (RF, RC, AC, ADR) es la fuente
+  de los requisitos y las decisiones, y no se contradice sin enmienda.
+- **Estado de los ADR:** ADR-001, 002, 003 y 005 figuran como "Propuesta" en `docs/`; se tratan como vigentes por decisión
+  del equipo hasta que se marquen "Aceptada" (DEC-04). ADR-004 está **reemplazado por ADR-005**: no es fuente de requisitos
+  (QR de Yape/Plin y validación manual no aplican).
+- **Decisiones pendientes:** las decisiones DEC-01 a DEC-12 listadas en `docs/06-gobernanza-sdd/01-revision-de-consistencia.md`
+  no están aprobadas. Ninguna especificación puede darlas por resueltas; cuando el equipo las apruebe se registran en un ADR
+  y en una enmienda de esta constitución.
+- **Enmiendas:** se proponen por escrito (qué cambia, por qué, impacto en módulos y plantillas), las aprueban los dos
+  integrantes y se registran en el Sync Impact Report. Cambiar una decisión de `docs/` exige un ADR nuevo que la reemplace.
+- **Versionado (SemVer):** MAJOR = principio eliminado o redefinido de forma incompatible; MINOR = principio o sección nueva
+  o ampliación material; PATCH = aclaraciones sin cambio semántico.
+- **Cumplimiento:** el plan incluye el *Constitution Check*; toda revisión verifica los principios I–X. Las excepciones se
+  documentan en *Complexity Tracking* con la alternativa más simple descartada y su justificación.
+- **Checklist de revisión (etapa 8):** módulos sin importaciones cruzadas internas · dominio/aplicación sin dependencias
+  de framework · autorización y pruebas de denegación · pruebas de acceso cruzado entre comerciantes · sin secretos en el
+  repositorio · migración aditiva y con RLS · importes exactos · trazabilidad HU/RF/ADR · resultados reales de pruebas.
+- **Idioma:** documentación, especificaciones y mensajes de usuario en español; los identificadores de código siguen las
+  convenciones del repositorio.
 
-- Esta constitución prevalece sobre otras prácticas de desarrollo del proyecto.
-  Los ADR, requisitos y el SDD son su fuente; ante conflicto, MUST resolverse
-  corrigiendo el documento que corresponda mediante enmienda, no ignorándolo.
-- **Enmiendas**: toda enmienda MUST documentarse con su motivo, actualizar la
-  versión y el Sync Impact Report, y propagarse a las plantillas de
-  `.specify/templates/` y a los documentos afectados.
-- **Versionado** (semántico): MAJOR para eliminación o redefinición
-  incompatible de principios o gobernanza; MINOR para nuevos principios o
-  secciones o ampliación sustancial; PATCH para aclaraciones y correcciones de
-  redacción.
-- **Cumplimiento**: cada plan MUST incluir la verificación de constitución y
-  toda desviación MUST justificarse en la tabla de Complexity Tracking del plan.
-  Los principios V (consistencia del inventario) y VI (seguridad) no admiten
-  excepciones sin un ADR aprobado.
-- **Revisión**: la constitución se revisa cuando se agrega o modifica un ADR, y
-  al cierre de cada incremento.
-
-**Version**: 1.0.0 | **Ratified**: 2026-10-29 | **Last Amended**: 2026-10-29
+**Version**: 1.1.1 | **Ratified**: TODO(RATIFICATION_DATE): pendiente de aprobación de los dos integrantes (borrador vigente) | **Last Amended**: 2026-11-05

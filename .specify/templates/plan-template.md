@@ -4,6 +4,8 @@
 
 **Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
 
+**Trazabilidad**: HU [HU..] · RF [RF..] · ADR [ADR-..] · RC/AC/DA [..] (copiar de la sección *Trazabilidad* de la especificación)
+
 **Note**: This template is filled in by the `/speckit-plan` command; its definition describes the execution workflow.
 
 ## Summary
@@ -18,17 +20,17 @@
   the iteration process.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Language/Version**: [por defecto del proyecto: TypeScript (Node.js 24), NestJS 12 (ESM) y Next.js 16 / React 19]
 
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**Primary Dependencies**: [por defecto: Prisma 7 + @prisma/adapter-pg, Supabase Auth/Storage, jose, Tailwind CSS 4; agregar solo lo que la funcionalidad requiera]
 
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Storage**: [por defecto: PostgreSQL en Supabase vía Prisma; Supabase Storage para archivos]
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Testing**: [por defecto: Vitest (unitarias `npm test`, HTTP `npm run test:e2e`, base de datos `npm run test:db`), `npm run build`, `npm run lint`]
 
 **Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+**Project Type**: [aplicación web: `backend/` (monolito modular NestJS) + `frontend/` (Next.js)]
 
 **Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
 
@@ -40,27 +42,18 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Verify each gate against `.specify/memory/constitution.md` (cite RF/HU/ADR IDs):
+Verificar contra `.specify/memory/constitution.md` (versión vigente; actualmente v1.1.1). Cada compuerta se marca ✅ cumple, ❌ viola (justificar en *Complexity Tracking*) o N/A (explicar):
 
-- [ ] **I. Spec-driven**: the spec cites the HU/RF it covers; no undefined aspect
-      (see `requisitos/03-requisitos-funcionales.md` §3.15) is being implemented.
-- [ ] **II. Traceability**: plan and tasks reference RF/RNF/HU/DA/ADR identifiers.
-- [ ] **III. Modular monolith**: changes stay within the documented modules; no
-      cross-module access to internal data; no distributed components without an ADR.
-- [ ] **IV. Clean Architecture**: dependencies point inward; Domain has no framework,
-      database, cache, auth or provider dependencies; external services behind interfaces.
-- [ ] **V. Inventory consistency**: stock validation, update and movement record are one
-      transactional unit; concurrency controlled; stock never read from cache in purchases.
-- [ ] **VI. Security**: authentication, role and resource-ownership checks in the
-      Application layer; business, customer and courier isolation preserved.
-- [ ] **VII. Purchase/delivery flow**: order → sub-orders per business, payment states,
-      delivery requires approved payment and assigned courier; cache and notification
-      rules respected.
-- [ ] **VIII. Verifiable tests**: acceptance criteria mapped to tests, including
-      concurrency, negative authorization and non-successful payment cases.
-- [ ] **IX. Incremental scope**: within the documented scope; extra complexity justified
-      by a driver or requirement.
-- [ ] **X. Documentation**: affected RF/HU/ADR/SDD/diagrams updated in the same change.
+- [ ] **I. Monolito modular**: el trabajo pertenece a un módulo nombrado de la aplicación NestJS única; sin servicios nuevos; contratos explícitos con otros módulos; sin importaciones de internos ajenos ni ciclos.
+- [ ] **II. Clean Architecture**: capas `domain/`, `application/`, `infrastructure/`, `entry-adapters/`; dominio y aplicación sin NestJS/Prisma; casos de uso con puertos; controladores sin reglas; autorización en casos de uso.
+- [ ] **III. Frontend**: Next.js/React/TypeScript sobre la API `/api/v1`; sin secretos en `NEXT_PUBLIC_*`; el ocultamiento por rol no es control de seguridad; importes sin `number` flotante.
+- [ ] **IV. Persistencia**: Prisma + PostgreSQL; migración aditiva y revisada, con RLS, CHECK, FK e índices; `NUMERIC` para importes; sin migraciones destructivas ni `db push`.
+- [ ] **V. Autenticación/autorización**: roles desde PostgreSQL; rutas privadas por defecto; roles permitidos declarados por operación; pruebas 401/403.
+- [ ] **VI. Pagos (ADR-005)**: si aplica, pago único Sandbox, estado solo por Webhook verificado + API, idempotencia, `PasarelaPagoPort`; declara cuál de los cuatro conceptos (pago único, vinculación, distribución real, distribución simulada) trata y cita el ADR aprobado de DEC-01/DEC-02 (bloqueado mientras no exista).
+- [ ] **VII. Inventario (ADR-003)**: si aplica, reservas atómicas condicionales en transacción corta, idempotencia, liberación idempotente, pruebas de concurrencia.
+- [ ] **VIII. Seguridad**: sin secretos en Git ni logs; pruebas de acceso cruzado entre comerciantes y de rol no autorizado; entradas validadas; operaciones sin auditar declaradas.
+- [ ] **IX. Calidad**: plan de pruebas unitarias, HTTP, de integración/persistencia, compilación y lint, ligado a los criterios de aceptación.
+- [ ] **X. Trazabilidad**: HU/RF/ADR existentes en `docs/`; ambigüedades registradas como Aclaración/Decisión sin reescribir requisitos.
 
 ## Project Structure
 

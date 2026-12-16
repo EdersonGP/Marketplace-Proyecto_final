@@ -8,6 +8,27 @@
 
 **Input**: User description: "$ARGUMENTS"
 
+## Trazabilidad *(obligatoria)*
+
+<!--
+  Constitución, principio X. Los identificadores MUST existir en docs/01-analisis-de-sistema/.
+  No reescriba los requisitos: si algo es ambiguo o contradice el código, regístrelo abajo como Aclaración
+  o Decisión de especificación y proponga la enmienda a docs/ por separado.
+-->
+
+| Elemento | Referencias |
+|---|---|
+| Historias de usuario (HU) | [HU..] |
+| Requisitos funcionales (RF) | [RF..] |
+| Decisiones (ADR) | [ADR-..] |
+| Restricciones, atributos y drivers (RC / AC / DA) | [RC.. / AC.. / DA..] |
+| Módulo(s) y estado | [módulo: nuevo / implementado (regularización)] |
+| Roles que intervienen | [CLIENTE / COMERCIANTE / TRABAJADOR_PUESTO / ADMINISTRADOR] |
+
+**Criterios de aceptación → prueba**: cada escenario de aceptación y cada criterio de éxito debe indicar el tipo de prueba que lo verifica (unitaria, HTTP, persistencia, compilación/lint).
+
+**Aclaraciones y decisiones de especificación**: [ID · qué no decía/contradecía la documentación · decisión tomada · justificación]
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--

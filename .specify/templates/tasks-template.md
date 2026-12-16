@@ -9,7 +9,7 @@ description: "Task list template for feature implementation"
 
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: Per constitution Principle VIII, each acceptance criterion of the covered user stories MUST have a test task (including concurrency, negative authorization and non-successful payment cases when applicable). Tests are not optional for behavior covered by the constitution.
+**Tests**: OBLIGATORIAS (constitución, principio IX). Cada historia incluye tareas de pruebas unitarias, HTTP y, si toca la base de datos, de persistencia, ligadas a sus criterios de aceptación.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -80,7 +80,7 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (required by constitution Principle VIII) ⚠️
+### Tests for User Story 1 (MANDATORY) ⚠️
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
@@ -106,7 +106,7 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (required by constitution Principle VIII) ⚠️
+### Tests for User Story 2 (MANDATORY) ⚠️
 
 - [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
 - [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
@@ -128,7 +128,7 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (required by constitution Principle VIII) ⚠️
+### Tests for User Story 3 (MANDATORY) ⚠️
 
 - [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
 - [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
@@ -147,14 +147,18 @@ Examples of foundational tasks (adjust based on your project):
 
 ---
 
-## Phase N: Polish & Cross-Cutting Concerns
+## Phase N: Polish, Pruebas y Revisión
+
+> Etapas 7 (Pruebas) y 8 (Revisión) del flujo SDD de la constitución. La etapa 5 (Análisis) ocurre ANTES de implementar: ejecute `/speckit-analyze` sobre spec, plan y tareas.
 
 **Purpose**: Improvements that affect multiple user stories
 
 - [ ] TXXX [P] Documentation updates in docs/
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
+- [ ] TXXX Ejecutar y registrar resultados reales: `npm test`, `npm run test:e2e`, `npm run test:db` (si aplica), `npm run build` y `npm run lint` en backend y frontend
+- [ ] TXXX Pruebas de acceso cruzado entre comerciantes y de rol no autorizado (si la funcionalidad opera sobre recursos de un puesto)
+- [ ] TXXX [P] Documentar lo implementado en docs/05-implementacion/ y actualizar los README
 - [ ] TXXX Security hardening
 - [ ] TXXX Run quickstart.md validation
 
@@ -247,6 +251,6 @@ With multiple developers:
 - [Story] label maps task to specific user story for traceability
 - Each user story should be independently completable and testable
 - Verify tests fail before implementing
-- Commit after each task or logical group
+- NO ejecutar commit, push, merge ni migraciones sobre la base compartida de forma automática: requieren orden explícita del equipo (constitución, flujo SDD)
 - Stop at any checkpoint to validate story independently
 - Avoid: vague tasks, same file conflicts, cross-story dependencies that break independence
