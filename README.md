@@ -4,6 +4,7 @@
 
 - Gómez Prado Ederson
 
+**Créditos de colaboración:** esta versión incorpora trabajo desarrollado conjuntamente con [DheanFernandez](https://github.com/DheanFernandez), a partir del [repositorio compartido](https://github.com/DheanFernandez/mercado-multivendedor).
 
 ## Descripción
 
@@ -13,29 +14,29 @@ La plataforma permitirá integrar comerciantes, puestos comerciales, productos, 
 
 Cada comerciante podrá administrar de manera independiente la información de su puesto, productos, precios e inventario, mientras que los clientes podrán consultar y adquirir productos ofrecidos por diferentes comerciantes mediante un marketplace común.
 
-Los clientes realizarán un pago único por pedido mediante el Checkout de Mercado Pago (entorno Sandbox), cuya confirmación la plataforma recibe automáticamente mediante un Webhook verificado, y retirarán sus productos directamente en los puestos correspondientes. La plataforma no incluye servicio de delivery.
+El diseño contempla el pago único por pedido mediante Mercado Pago Checkout (entorno Sandbox), con confirmación mediante webhook verificado. La interfaz de detalle incluida en este README muestra la modalidad de pago al recoger. Los clientes retiran sus productos directamente en los puestos correspondientes; la plataforma no incluye servicio de delivery.
 
-## Capturas de la plataforma
+## Interfaz de la plataforma
 
-La interfaz web de Mercado de Abastos facilita la exploración de productos de distintos puestos comerciales. Las siguientes capturas muestran la vista de cliente con datos ilustrativos.
+**Mercado Multivendedor** reúne los productos de distintos puestos comerciales en una interfaz común. Las siguientes imágenes muestran las vistas del proyecto con datos de ejemplo. La primera es una vista ilustrativa editada para unificar la identidad visual de las categorías.
 
-### Página de inicio
+### 1. Página de inicio
 
-Presenta el buscador de productos, el carrusel de bienvenida y las categorías del mercado.
+Presenta el carrusel de bienvenida, el buscador y los accesos a las categorías de productos del mercado.
 
-![Página de inicio de Mercado de Abastos](docs/capturas/01-inicio.jpg)
+![Página de inicio de Mercado Multivendedor](docs/capturas/01-inicio.png)
 
-### Novedades del mercado
+### 2. Catálogo de productos
 
-Muestra los productos publicados recientemente por los puestos, sus precios por unidad de venta y la opción de agregarlos al carrito.
+Permite explorar los productos, consultar sus precios y unidades de venta, filtrar por categoría y puesto, ordenar los resultados y acceder a las opciones de compra.
 
-![Novedades y productos del mercado](docs/capturas/02-novedades.jpg)
+![Catálogo de productos de Mercado Multivendedor](docs/capturas/02-catalogo.png)
 
-### Catálogo de productos
+### 3. Detalle del producto
 
-Permite explorar productos mediante búsqueda, filtros por categoría y puesto, y opciones de ordenamiento.
+Muestra las fotografías, el precio, la disponibilidad, la unidad de venta, el puesto comercial y las condiciones de recojo. Esta vista corresponde a la modalidad de pago al recoger mostrada en la imagen; no constituye evidencia del funcionamiento del pago en línea.
 
-![Catálogo de productos del marketplace](docs/capturas/03-catalogo.jpg)
+![Detalle del producto: huevos frescos](docs/capturas/03-detalle-producto.png)
 
 ## Objetivo
 
@@ -96,6 +97,9 @@ Marketplace-Proyecto_final/
 ├── backend/     API NestJS (monolito modular) con Prisma    → ver backend/README.md
 ├── frontend/    Aplicación web Next.js                      → ver frontend/README.md
 ├── docs/        Documentación de arquitectura e implementación
+│   └── capturas/ Imágenes de la interfaz
+├── ops/         Archivos de operación y despliegue
+├── specs/       Especificaciones de desarrollo
 └── README.md
 ```
 
@@ -192,10 +196,10 @@ docs/
 
 | Documento | Enlace |
 |---|---|
-| Arquitectura inicial y diagrama | [Ver diagrama](docs/02-arquitectura-software/arquitectura-inicial.md#7-diagrama-de-arquitectura) |
-| Estilo arquitectónico | [Ver diagrama](docs/02-arquitectura-software/estilo-arquitectonico.md#4-diagrama-del-estilo-arquitectónico) |
-| Organización interna de los módulos (Clean Architecture) | [Ver diagrama](docs/02-arquitectura-software/enfoque-arquitectonico.md#5-diagrama-de-clean-architecture) |
-| Componentes arquitectónicos | [Ver diagrama](docs/02-arquitectura-software/componentes-arquitectonicos.md#4-diagrama-de-componentes) |
+| Arquitectura inicial y diagrama | [Ver documento](docs/02-arquitectura-software/arquitectura-inicial.md) |
+| Estilo arquitectónico | [Ver documento](docs/02-arquitectura-software/estilo-arquitectonico.md) |
+| Organización interna de los módulos (Clean Architecture) | [Ver documento](docs/02-arquitectura-software/enfoque-arquitectonico.md) |
+| Componentes arquitectónicos | [Ver documento](docs/02-arquitectura-software/componentes-arquitectonicos.md) |
 
 ### 03. Diseño de software
 
@@ -209,10 +213,10 @@ docs/
 
 | Documento | Enlace |
 |---|---|
-| Nivel 1 · Diagrama de contexto | [Ver diagrama](docs/04-modelo-c4/Nivel1-DiagramadeContextodelSistema.md#2-diagrama) |
-| Nivel 2 · Diagrama de contenedores | [Ver diagrama](docs/04-modelo-c4/Nivel2-DiagramadeContenedores.md#2-diagrama) |
-| Nivel 3 · Diagrama de componentes | [Ver diagrama](docs/04-modelo-c4/Nivel3-Diagrama-de-Componentes.md#2-diagrama) |
-| Nivel 4 · Diagrama de código | [Ver diagrama](docs/04-modelo-c4/Nivel4-DiagramadeCodigo.md#2-diagrama-de-clases) |
+| Nivel 1 · Diagrama de contexto | [Ver documento](docs/04-modelo-c4/Nivel1-DiagramadeContextodelSistema.md) |
+| Nivel 2 · Diagrama de contenedores | [Ver documento](docs/04-modelo-c4/Nivel2-DiagramadeContenedores.md) |
+| Nivel 3 · Diagrama de componentes | [Ver documento](docs/04-modelo-c4/Nivel3-Diagrama-de-Componentes.md) |
+| Nivel 4 · Diagrama de código | [Ver documento](docs/04-modelo-c4/Nivel4-DiagramadeCodigo.md) |
 
 ### 05. Implementación
 
