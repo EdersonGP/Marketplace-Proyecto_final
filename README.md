@@ -1,46 +1,44 @@
-# Plataforma Integral Multivendedor para la Gestión Comercial y Operativa de un Mercado de Abastos
+# Mercado Multivendedor — Plataforma Integral de Gestión Comercial
 
 ## Integrantes
 
 - Gómez Prado Ederson
 
-**Créditos de colaboración:** esta versión incorpora trabajo desarrollado conjuntamente con [DheanFernandez](https://github.com/DheanFernandez), a partir del [repositorio compartido](https://github.com/DheanFernandez/mercado-multivendedor).
-
 ## Descripción
 
-Proyecto académico orientado al diseño y desarrollo de una plataforma web multivendedor para un mercado de abastos.
+Proyecto académico orientado al diseño y desarrollo de una plataforma web multivendedor para la gestión comercial y operativa de negocios de distintos rubros. Está dirigida a tiendas, emprendimientos, comerciantes independientes y asociaciones comerciales que buscan ofrecer sus productos a través de un marketplace común.
 
-La plataforma permitirá integrar comerciantes, puestos comerciales, productos, inventarios, clientes, pedidos y pagos dentro de un único sistema.
+La plataforma integra la gestión de comerciantes, negocios, puntos de venta, productos, inventarios, clientes, pedidos y pagos dentro de un único sistema.
 
-Cada comerciante podrá administrar de manera independiente la información de su puesto, productos, precios e inventario, mientras que los clientes podrán consultar y adquirir productos ofrecidos por diferentes comerciantes mediante un marketplace común.
+Cada comerciante puede administrar de manera independiente la información de su negocio, sus productos, precios e inventario, mientras que los clientes pueden consultar y adquirir productos de diferentes vendedores mediante un marketplace común. En la implementación actual, los puntos de venta se representan como puestos comerciales.
 
-El diseño contempla el pago único por pedido mediante Mercado Pago Checkout (entorno Sandbox), con confirmación mediante webhook verificado. La interfaz de detalle incluida en este README muestra la modalidad de pago al recoger. Los clientes retiran sus productos directamente en los puestos correspondientes; la plataforma no incluye servicio de delivery.
+El diseño contempla el pago único por pedido mediante Mercado Pago Checkout (entorno Sandbox), con confirmación mediante webhook verificado. La interfaz de detalle incluida en este README muestra la modalidad de pago al recoger. La modalidad de entrega contemplada actualmente es el recojo en los puntos de venta correspondientes; la plataforma no incluye servicio de delivery.
 
 ## Interfaz de la plataforma
 
-**Mercado Multivendedor** reúne los productos de distintos puestos comerciales en una interfaz común. Las siguientes imágenes muestran las vistas del proyecto con datos de ejemplo. La primera es una vista ilustrativa editada para unificar la identidad visual de las categorías.
+**Mercado Multivendedor** reúne los productos de distintos negocios en una interfaz común. Las siguientes imágenes muestran un escenario de ejemplo del sector alimentario; este escenario no limita el alcance de la plataforma a ese rubro. La primera es una vista ilustrativa editada para unificar la identidad visual de las categorías.
 
 ### 1. Página de inicio
 
-Presenta el carrusel de bienvenida, el buscador y los accesos a las categorías de productos del mercado.
+Presenta el carrusel de bienvenida, el buscador y los accesos a las categorías de productos.
 
 ![Página de inicio de Mercado Multivendedor](docs/capturas/01-inicio.png)
 
 ### 2. Catálogo de productos
 
-Permite explorar los productos, consultar sus precios y unidades de venta, filtrar por categoría y puesto, ordenar los resultados y acceder a las opciones de compra.
+Permite explorar los productos, consultar sus precios y unidades de venta, filtrar por categoría y punto de venta (puesto), ordenar los resultados y acceder a las opciones de compra.
 
 ![Catálogo de productos de Mercado Multivendedor](docs/capturas/02-catalogo.png)
 
 ### 3. Detalle del producto
 
-Muestra las fotografías, el precio, la disponibilidad, la unidad de venta, el puesto comercial y las condiciones de recojo. Esta vista corresponde a la modalidad de pago al recoger mostrada en la imagen; no constituye evidencia del funcionamiento del pago en línea.
+Muestra las fotografías, el precio, la disponibilidad, la unidad de venta, el negocio vendedor, su punto de venta y las condiciones de recojo. Esta vista corresponde a la modalidad de pago al recoger mostrada en la imagen; no constituye evidencia del funcionamiento del pago en línea.
 
 ![Detalle del producto: huevos frescos](docs/capturas/03-detalle-producto.png)
 
 ## Objetivo
 
-Diseñar una arquitectura de software modular, segura y escalable que permita centralizar los principales procesos comerciales y operativos de un mercado de abastos.
+Diseñar una arquitectura de software modular, segura y escalable que permita centralizar los procesos comerciales y operativos de negocios de distintos rubros, facilitando la gestión independiente de los vendedores y la comercialización de sus productos en una plataforma común.
 
 ## Estilo arquitectónico
 
@@ -64,7 +62,7 @@ Pago único por pedido mediante el Checkout de Mercado Pago (entorno Sandbox), c
 
 ## Problema que busca resolver
 
-Los mercados de abastos suelen operar de forma fragmentada: cada puesto gestiona por separado sus precios, su stock y sus ventas, y el cliente debe recorrer el mercado puesto por puesto para comparar y comprar. La plataforma propone un **marketplace común** donde el cliente consulta productos de varios puestos y los compra en un solo pedido con un único pago, mientras cada comerciante conserva el control de su propio puesto.
+Muchos negocios gestionan sus productos, precios, inventarios y ventas mediante canales separados, lo que dificulta su administración y la búsqueda de productos por parte de los clientes. La plataforma propone un **marketplace común** donde el cliente puede consultar productos de distintos vendedores y realizar un pedido integrado, mientras cada comerciante conserva el control de su negocio y de sus puntos de venta.
 
 ## Actores principales
 
@@ -72,9 +70,9 @@ Definidos en [Actores del sistema](docs/01-analisis-de-sistema/01-actores.md):
 
 | Actor | Rol en la plataforma |
 |---|---|
-| Cliente | Consulta el catálogo, arma pedidos, paga y retira en los puestos |
-| Comerciante | Administra sus puestos y sus productos |
-| Trabajador de puesto | Apoya en la operación del puesto con permisos limitados |
+| Cliente | Consulta el catálogo, arma pedidos, paga y retira en los puntos de venta |
+| Comerciante | Administra su negocio, sus puntos de venta y sus productos |
+| Trabajador de puesto | Apoya en la operación del punto de venta con permisos limitados |
 | Administrador | Administra usuarios, comerciantes, puestos y categorías |
 
 ## Tecnologías
@@ -161,7 +159,7 @@ Arquitectura de Software - IS488
 
 ## Documentación de Arquitectura de Software
 
-El proyecto desarrolla progresivamente el análisis y diseño arquitectónico de la Plataforma Integral Multivendedor para la Gestión Comercial y Operativa de un Mercado de Abastos.
+El proyecto desarrolla el análisis y diseño arquitectónico de una plataforma integral multivendedor para la gestión comercial y operativa de negocios de distintos rubros. Los documentos originales pueden conservar la terminología de puestos comerciales y el escenario inicial de mercado de abastos.
 
 ```text
 docs/
