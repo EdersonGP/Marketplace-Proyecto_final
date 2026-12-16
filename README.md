@@ -2,8 +2,8 @@
 
 ## Integrantes
 
-- Fernandez Pillman Dhean Jhoner 27221302
 - Gómez Prado Ederson
+
 
 ## Descripción
 
@@ -14,6 +14,28 @@ La plataforma permitirá integrar comerciantes, puestos comerciales, productos, 
 Cada comerciante podrá administrar de manera independiente la información de su puesto, productos, precios e inventario, mientras que los clientes podrán consultar y adquirir productos ofrecidos por diferentes comerciantes mediante un marketplace común.
 
 Los clientes realizarán un pago único por pedido mediante el Checkout de Mercado Pago (entorno Sandbox), cuya confirmación la plataforma recibe automáticamente mediante un Webhook verificado, y retirarán sus productos directamente en los puestos correspondientes. La plataforma no incluye servicio de delivery.
+
+## Capturas de la plataforma
+
+La interfaz web de Mercado de Abastos facilita la exploración de productos de distintos puestos comerciales. Las siguientes capturas muestran la vista de cliente con datos ilustrativos.
+
+### Página de inicio
+
+Presenta el buscador de productos, el carrusel de bienvenida y las categorías del mercado.
+
+![Página de inicio de Mercado de Abastos](docs/capturas/01-inicio.jpg)
+
+### Novedades del mercado
+
+Muestra los productos publicados recientemente por los puestos, sus precios por unidad de venta y la opción de agregarlos al carrito.
+
+![Novedades y productos del mercado](docs/capturas/02-novedades.jpg)
+
+### Catálogo de productos
+
+Permite explorar productos mediante búsqueda, filtros por categoría y puesto, y opciones de ordenamiento.
+
+![Catálogo de productos del marketplace](docs/capturas/03-catalogo.jpg)
 
 ## Objetivo
 
@@ -41,7 +63,7 @@ Pago único por pedido mediante el Checkout de Mercado Pago (entorno Sandbox), c
 
 ## Problema que busca resolver
 
-Los mercados de abastos suelen operar de forma fragmentada: cada puesto gestiona por separado sus precios, su stock y sus ventas, y el cliente debe recorrer el mercado puesto por puesto para comparar y comprar. La plataforma propone un **marketplace común** donde el cliente consulta productos de varios puestos y, en versiones posteriores, los compra en un solo pedido con un único pago, mientras cada comerciante conserva el control de su propio puesto.
+Los mercados de abastos suelen operar de forma fragmentada: cada puesto gestiona por separado sus precios, su stock y sus ventas, y el cliente debe recorrer el mercado puesto por puesto para comparar y comprar. La plataforma propone un **marketplace común** donde el cliente consulta productos de varios puestos y los compra en un solo pedido con un único pago, mientras cada comerciante conserva el control de su propio puesto.
 
 ## Actores principales
 
@@ -49,9 +71,9 @@ Definidos en [Actores del sistema](docs/01-analisis-de-sistema/01-actores.md):
 
 | Actor | Rol en la plataforma |
 |---|---|
-| Cliente | Consulta el catálogo, y (en versiones posteriores) arma pedidos, paga y retira en los puestos |
+| Cliente | Consulta el catálogo, arma pedidos, paga y retira en los puestos |
 | Comerciante | Administra sus puestos y sus productos |
-| Trabajador de puesto | Apoya en la operación del puesto con permisos limitados (aún sin implementar) |
+| Trabajador de puesto | Apoya en la operación del puesto con permisos limitados |
 | Administrador | Administra usuarios, comerciantes, puestos y categorías |
 
 ## Tecnologías
@@ -65,12 +87,12 @@ Definidos en [Actores del sistema](docs/01-analisis-de-sistema/01-actores.md):
 | Archivos | Supabase Storage (imágenes de productos) |
 | Pruebas | Vitest y Supertest |
 | Calidad | oxlint (backend) y ESLint (frontend) |
-| Pasarela de pago | Mercado Pago Checkout, entorno Sandbox (**propuesta, sin implementar**) |
+| Pasarela de pago | Mercado Pago Checkout, entorno Sandbox |
 
 ## Estructura del repositorio
 
 ```text
-mercado-multivendedor/
+Marketplace-Proyecto_final/
 ├── backend/     API NestJS (monolito modular) con Prisma    → ver backend/README.md
 ├── frontend/    Aplicación web Next.js                      → ver frontend/README.md
 ├── docs/        Documentación de arquitectura e implementación
@@ -81,7 +103,7 @@ Dentro de cada módulo del backend se aplica Clean Architecture (`domain/`, `app
 
 ## Estado de implementación
 
-### Implementado y verificado
+### Funcionalidades descritas en la versión anterior
 
 - Autenticación con Supabase Auth: registro (solo rol `CLIENTE`), inicio y cierre de sesión, recuperación de contraseña, y verificación de JWT en NestJS con roles leídos desde PostgreSQL.
 - Usuarios: alta por el administrador (con invitación por correo), consulta y listado.
@@ -92,13 +114,16 @@ Dentro de cada módulo del backend se aplica Clean Architecture (`domain/`, `app
 - Catálogo público: búsqueda por texto, filtros por categoría, puesto y precio, orden y paginación; detalle del producto con su puesto.
 - Interfaz web: catálogo, detalle, registro, inicio de sesión, recuperación de contraseña, cuenta, panel de productos del comerciante y panel de administración (usuarios, comerciantes, puestos y categorías).
 
-### En desarrollo (estructura creada, sin lógica)
+### Módulos incorporados en la versión final
 
-Los módulos `inventory`, `cart`, `orders` y `payments` existen en `backend/src/modules/` como módulos vacíos.
+La actualización del proyecto incorpora código, migraciones y archivos de prueba para inventario, carrito, pedidos y subpedidos, promociones, pagos mediante Mercado Pago Sandbox y gestión de trabajadores de puesto. También incluye documentación OpenAPI y pruebas de integración y persistencia.
 
-### Propuesto (solo documentado en `docs/`)
+- [Inventario y cantidades decimales](docs/05-implementacion/06-cantidades-decimales-e-inventario-por-unidad.md).
+- [Promociones](docs/05-implementacion/07-promociones.md).
+- [Pagos con Mercado Pago Sandbox](docs/05-implementacion/08-pagos-mercado-pago-sandbox.md).
+- [Matriz de cumplimiento](docs/05-implementacion/cumplimiento/01-matriz-de-cumplimiento.md) y [pendientes priorizados](docs/05-implementacion/cumplimiento/02-pendientes-priorizados.md).
 
-Inventario con reservas atómicas ([ADR-003](docs/01-analisis-de-sistema/decisiones/ADR-003-control-concurrencia.md)), carrito multivendedor, pedidos, pago único con Mercado Pago ([ADR-005](docs/01-analisis-de-sistema/decisiones/ADR-005-pago-unico-mercado-pago.md)), incidencias, notificaciones, auditoría, reportes, configuración operativa, tiendas virtuales, trabajadores de puesto y aplicación PWA.
+La presencia de estos módulos en el código no certifica por sí sola su funcionamiento en producción. El estado de validación y los pendientes deben consultarse en la documentación de implementación.
 
 ## Instalación rápida
 
@@ -167,10 +192,10 @@ docs/
 
 | Documento | Enlace |
 |---|---|
-| Arquitectura inicial y diagrama | [Ver documento](docs/02-arquitectura-software/arquitectura-inicial.md) |
-| Estilo arquitectónico | [Ver documento](docs/02-arquitectura-software/estilo-arquitectonico.md) |
-| Organización interna de los módulos (Clean Architecture) | [Ver documento](docs/02-arquitectura-software/enfoque-arquitectonico.md) |
-| Componentes arquitectónicos | [Ver documento](docs/02-arquitectura-software/componentes-arquitectonicos.md) |
+| Arquitectura inicial y diagrama | [Ver diagrama](docs/02-arquitectura-software/arquitectura-inicial.md#7-diagrama-de-arquitectura) |
+| Estilo arquitectónico | [Ver diagrama](docs/02-arquitectura-software/estilo-arquitectonico.md#4-diagrama-del-estilo-arquitectónico) |
+| Organización interna de los módulos (Clean Architecture) | [Ver diagrama](docs/02-arquitectura-software/enfoque-arquitectonico.md#5-diagrama-de-clean-architecture) |
+| Componentes arquitectónicos | [Ver diagrama](docs/02-arquitectura-software/componentes-arquitectonicos.md#4-diagrama-de-componentes) |
 
 ### 03. Diseño de software
 
@@ -184,10 +209,10 @@ docs/
 
 | Documento | Enlace |
 |---|---|
-| Nivel 1 · Diagrama de contexto | [Ver documento](docs/04-modelo-c4/Nivel1-DiagramadeContextodelSistema.md) |
-| Nivel 2 · Diagrama de contenedores | [Ver documento](docs/04-modelo-c4/Nivel2-DiagramadeContenedores.md) |
-| Nivel 3 · Diagrama de componentes | [Ver documento](docs/04-modelo-c4/Nivel3-Diagrama-de-Componentes.md) |
-| Nivel 4 · Diagrama de código | [Ver documento](docs/04-modelo-c4/Nivel4-DiagramadeCodigo.md) |
+| Nivel 1 · Diagrama de contexto | [Ver diagrama](docs/04-modelo-c4/Nivel1-DiagramadeContextodelSistema.md#2-diagrama) |
+| Nivel 2 · Diagrama de contenedores | [Ver diagrama](docs/04-modelo-c4/Nivel2-DiagramadeContenedores.md#2-diagrama) |
+| Nivel 3 · Diagrama de componentes | [Ver diagrama](docs/04-modelo-c4/Nivel3-Diagrama-de-Componentes.md#2-diagrama) |
+| Nivel 4 · Diagrama de código | [Ver diagrama](docs/04-modelo-c4/Nivel4-DiagramadeCodigo.md#2-diagrama-de-clases) |
 
 ### 05. Implementación
 
@@ -197,6 +222,10 @@ docs/
 | Autenticación con Supabase Auth | [Ver documento](docs/05-implementacion/02-autenticacion-supabase.md) |
 | Productos, categorías y catálogo | [Ver documento](docs/05-implementacion/03-productos-categorias-catalogo.md) |
 | Administración y Storage | [Ver documento](docs/05-implementacion/04-administracion-y-storage.md) |
+| Base de datos y caché | [Ver documento](docs/05-implementacion/05-base-de-datos-y-cache.md) |
+| Cantidades decimales e inventario | [Ver documento](docs/05-implementacion/06-cantidades-decimales-e-inventario-por-unidad.md) |
+| Promociones | [Ver documento](docs/05-implementacion/07-promociones.md) |
+| Pagos con Mercado Pago Sandbox | [Ver documento](docs/05-implementacion/08-pagos-mercado-pago-sandbox.md) |
 
 ### Arquitectura seleccionada
 
